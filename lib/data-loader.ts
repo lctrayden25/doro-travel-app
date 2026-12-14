@@ -18,6 +18,19 @@ export const NODES_MAP: Record<string, NodeMeta> = {
     TOKYO: { code: 'TOKYO', nameZh: '東京車站', nameEn: 'Tokyo Station', slug: 'tokyo-station', country: 'jp', city: 'tokyo' },
     SHIBUYA: { code: 'SHIBUYA', nameZh: '澀谷', nameEn: 'Shibuya', slug: 'shibuya', country: 'jp', city: 'tokyo' },
     ASAKUSA: { code: 'ASAKUSA', nameZh: '淺草', nameEn: 'Asakusa', slug: 'asakusa', country: 'jp', city: 'tokyo' },
+    KIX: { code: 'KIX', nameZh: '關西機場', nameEn: 'Kansai Airport', slug: 'kansai-airport', country: 'jp', city: 'kansai' },
+    NAMBA: { code: 'NAMBA', nameZh: '難波', nameEn: 'Namba', slug: 'namba', country: 'jp', city: 'kansai' },
+    UMEDA: { code: 'UMEDA', nameZh: '梅田', nameEn: 'Umeda', slug: 'umeda', country: 'jp', city: 'kansai' },
+    KYOTO: { code: 'KYOTO', nameZh: '京都車站', nameEn: 'Kyoto Station', slug: 'kyoto-station', country: 'jp', city: 'kansai' },
+    KOBE: { code: 'KOBE', nameZh: '神戶三宮', nameEn: 'Kobe Sannomiya', slug: 'kobe-sannomiya', country: 'jp', city: 'kansai' },
+    CTS: { code: 'CTS', nameZh: '新千歲機場', nameEn: 'New Chitose Airport', slug: 'new-chitose-airport', country: 'jp', city: 'hokkaido' },
+    SAPPORO: { code: 'SAPPORO', nameZh: '札幌', nameEn: 'Sapporo', slug: 'sapporo', country: 'jp', city: 'hokkaido' },
+    OTARU: { code: 'OTARU', nameZh: '小樽', nameEn: 'Otaru', slug: 'otaru', country: 'jp', city: 'hokkaido' },
+    FUK: { code: 'FUK', nameZh: '福岡機場', nameEn: 'Fukuoka Airport', slug: 'fukuoka-airport', country: 'jp', city: 'fukuoka' },
+    HAKATA: { code: 'HAKATA', nameZh: '博多', nameEn: 'Hakata', slug: 'hakata', country: 'jp', city: 'fukuoka' },
+    OKA: { code: 'OKA', nameZh: '那霸機場', nameEn: 'Naha Airport', slug: 'naha-airport', country: 'jp', city: 'okinawa' },
+    NAHA: { code: 'NAHA', nameZh: '那霸', nameEn: 'Naha', slug: 'naha', country: 'jp', city: 'okinawa' },
+    ONNA: { code: 'ONNA', nameZh: '恩納', nameEn: 'Onna', slug: 'onna', country: 'jp', city: 'okinawa' },
 };
 
 export interface RoutePair {

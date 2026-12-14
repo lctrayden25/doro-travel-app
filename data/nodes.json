@@ -1,0 +1,173 @@
+{
+  "NRT": {
+    "code": "NRT",
+    "nameZh": "成田機場",
+    "nameEn": "Narita Airport",
+    "slug": "narita-airport",
+    "country": "jp",
+    "city": "tokyo",
+    "currency": "JPY"
+  },
+  "HND": {
+    "code": "HND",
+    "nameZh": "羽田機場",
+    "nameEn": "Haneda Airport",
+    "slug": "haneda-airport",
+    "country": "jp",
+    "city": "tokyo",
+    "currency": "JPY"
+  },
+  "SHINJUKU": {
+    "code": "SHINJUKU",
+    "nameZh": "新宿",
+    "nameEn": "Shinjuku",
+    "slug": "shinjuku",
+    "country": "jp",
+    "city": "tokyo",
+    "currency": "JPY"
+  },
+  "SHIBUYA": {
+    "code": "SHIBUYA",
+    "nameZh": "澀谷",
+    "nameEn": "Shibuya",
+    "slug": "shibuya",
+    "country": "jp",
+    "city": "tokyo",
+    "currency": "JPY"
+  },
+  "TOKYO": {
+    "code": "TOKYO",
+    "nameZh": "東京車站",
+    "nameEn": "Tokyo Station",
+    "slug": "tokyo-station",
+    "country": "jp",
+    "city": "tokyo",
+    "currency": "JPY"
+  },
+  "UENO": {
+    "code": "UENO",
+    "nameZh": "上野",
+    "nameEn": "Ueno",
+    "slug": "ueno",
+    "country": "jp",
+    "city": "tokyo",
+    "currency": "JPY"
+  },
+  "ASAKUSA": {
+    "code": "ASAKUSA",
+    "nameZh": "淺草",
+    "nameEn": "Asakusa",
+    "slug": "asakusa",
+    "country": "jp",
+    "city": "tokyo",
+    "currency": "JPY"
+  },
+  "KIX": {
+    "code": "KIX",
+    "nameZh": "關西機場",
+    "nameEn": "Kansai Airport",
+    "slug": "kansai-airport",
+    "country": "jp",
+    "city": "osaka",
+    "currency": "JPY"
+  },
+  "NAMBA": {
+    "code": "NAMBA",
+    "nameZh": "難波",
+    "nameEn": "Namba",
+    "slug": "namba",
+    "country": "jp",
+    "city": "osaka",
+    "currency": "JPY"
+  },
+  "OSAKA": {
+    "code": "OSAKA",
+    "nameZh": "大阪車站",
+    "nameEn": "Osaka Station",
+    "slug": "osaka-station",
+    "country": "jp",
+    "city": "osaka",
+    "currency": "JPY"
+  },
+  "KYOTO": {
+    "code": "KYOTO",
+    "nameZh": "京都車站",
+    "nameEn": "Kyoto Station",
+    "slug": "kyoto-station",
+    "country": "jp",
+    "city": "kyoto",
+    "currency": "JPY"
+  },
+  "CTS": {
+    "code": "CTS",
+    "nameZh": "新千歲機場",
+    "nameEn": "New Chitose Airport",
+    "slug": "new-chitose-airport",
+    "country": "jp",
+    "city": "sapporo",
+    "currency": "JPY"
+  },
+  "SAPPORO": {
+    "code": "SAPPORO",
+    "nameZh": "札幌車站",
+    "nameEn": "Sapporo Station",
+    "slug": "sapporo-station",
+    "country": "jp",
+    "city": "sapporo",
+    "currency": "JPY"
+  },
+  "OTARU": {
+    "code": "OTARU",
+    "nameZh": "小樽",
+    "nameEn": "Otaru",
+    "slug": "otaru",
+    "country": "jp",
+    "city": "otaru",
+    "currency": "JPY"
+  },
+  "FUK": {
+    "code": "FUK",
+    "nameZh": "福岡機場",
+    "nameEn": "Fukuoka Airport",
+    "slug": "fukuoka-airport",
+    "country": "jp",
+    "city": "fukuoka",
+    "currency": "JPY"
+  },
+  "HAKATA": {
+    "code": "HAKATA",
+    "nameZh": "博多",
+    "nameEn": "Hakata",
+    "slug": "hakata",
+    "country": "jp",
+    "city": "fukuoka",
+    "currency": "JPY"
+  },
+  "OKA": {
+    "code": "OKA",
+    "nameZh": "那霸機場",
+    "nameEn": "Naha Airport",
+    "slug": "naha-airport",
+    "country": "jp",
+    "city": "okinawa",
+    "currency": "JPY"
+  },
+  "NAHA": {
+    "code": "NAHA",
+    "nameZh": "那霸",
+    "nameEn": "Naha",
+    "slug": "naha",
+    "country": "jp",
+    "city": "okinawa",
+    "currency": "JPY"
+  },
+  "ONNA": {
+    "code": "ONNA",
+    "nameZh": "恩納",
+    "nameEn": "Onna",
+    "slug": "onna",
+    "country": "jp",
+    "city": "okinawa",
+    "currency": "JPY"
+  }
+}

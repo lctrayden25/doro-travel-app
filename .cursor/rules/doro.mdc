@@ -1,0 +1,51 @@
+---
+description: Doro (旅遊真實移動成本與時間試算器) 核心架構、資料流、多國貨幣與 UI 開發規範
+globs: ["**/*.ts", "**/*.tsx", "**/*.mjs", "**/*.json"]
+alwaysApply: true
+---
+
+# Doro 專案開發規範（Cursor Rules）
+
+你正在開發 **Doro**，一個專注於「旅遊真實移動成本與門到門時間試算（含等車、換票、轉乘拖行李緩衝，以及多人包車分攤比較）」的程式化 SEO（pSEO）Web 應用程式。
+
+---
+
+## 一、 核心技術棧與目錄結構（嚴格遵守無 `src/` 架構）
+
+- **框架：** Next.js (App Router, SSG / ISR) + TypeScript
+- **樣式：** Tailwind CSS
+- **資料層：** Google Sheets 發布為 CSV $\rightarrow$ 透過 `scripts/sync-sheets.mjs` 轉為 `data/*.json`
+- **Import 別名：** 統一使用 `@/*` 指向專案根目錄（例如 `@/lib/calculator-engine`、`@/data/routes.json`）
+
+**嚴禁建立 `src/` 資料夾**。所有目錄必須保持在專案根目錄：
+
+```text
+├── app/
+│   ├── layout.tsx
+│   ├── page.tsx                                  # 首頁（按國家/城市/出發機場分組預覽 + Pass 入口）
+│   ├── sitemap.ts                                # 動態生成全站 pSEO 網址與 Pass 頁面
+│   └── [country]/
+│       ├── [city]/
+│       │   └── [routeSlug]/page.tsx              # 點對點交通試算 pSEO 落地頁
+│       └── pass-calculator/
+│           └── [passSlug]/page.tsx               # 交通周遊券（Pass）回本計算機頁面
+├── components/
+│   ├── calculator/
+│   │   ├── TransportCalculator.tsx               # 互動式點對點試算器（人數/行李/幣別/排序）
+│   │   ├── RouteOptionCard.tsx                   # 單一交通方式對比卡片
+│   │   └── PassCalculator.tsx                    # 交通周遊券回本互動計算機
+│   └── home/
+│       └── HomeRouteBrowser.tsx                  # 首頁多國/多城市/多機場篩選瀏覽器
+├── data/
+│   ├── nodes.json                                # 由 sync-sheets.mjs 生成的地點節點表
+│   ├── routes.json                               # 由 sync-sheets.mjs 生成的交通路線表
+│   └── passes.json                               # 周遊券與涵蓋跨城路線資料
+├── lib/
+│   ├── calculator-engine.ts                      # 純函數核心計算引擎
+│   ├── data-loader.ts                            # 讀取 nodes.json 與 routes.json 並組合 RoutePair
+│   └── exchange-rate.ts                          # Server-side ISR 多國原幣匯率抓取工具
+├── scripts/
+│   └── sync-sheets.mjs                           # Google Sheets CSV 同步與型別清洗腳本
+└── types/
+    └── transport.ts                              # 全域 TypeScript 介面定義
+```

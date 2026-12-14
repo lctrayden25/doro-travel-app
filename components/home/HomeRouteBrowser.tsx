@@ -1,41 +1,40 @@
 'use client';
 
-import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { NodeMeta } from '@/lib/data-loader';
-import { formatDuration, formatYen } from '@/lib/format';
+import AirportRouteGroup from './AirportRouteGroup';
+import { RoutePreviewItem } from './route-preview';
 
-export interface RoutePreviewItem {
-    country: string;
-    city: string;
-    routeSlug: string;
-    origin: NodeMeta;
-    dest: NodeMeta;
-    modesCount: number;
-    fastestMins: number;
-    cheapestFare: number;
-}
+export type { RoutePreviewItem };
 
 interface Props {
     items: RoutePreviewItem[];
 }
 
 const CITY_LABELS: Record<string, string> = {
-    tokyo: '東京首都圈',
-    osaka: '大阪・關西',
+    tokyo: '東京',
+    osaka: '關西',
+    kansai: '關西',
     kyoto: '京都',
     kobe: '神戶',
-    sapporo: '北海道・札幌',
-    fukuoka: '九州・福岡',
+    sapporo: '北海道',
+    hokkaido: '北海道',
+    fukuoka: '福岡',
     okinawa: '沖繩',
-    seoul: '韓國・首爾',
-    taipei: '台灣・台北',
+    seoul: '首爾',
+    taipei: '台北',
 };
 
-const COUNTRY_LABELS: Record<string, string> = {
+const COUNTRY_NAMES: Record<string, string> = {
     jp: '日本',
     kr: '韓國',
     tw: '台灣',
+};
+
+const COUNTRY_LABELS: Record<string, string> = {
+    jp: '🇯🇵 日本',
+    kr: '🇰🇷 韓國',
+    tw: '🇹🇼 台灣',
 };
 
 export default function HomeRouteBrowser({ items }: Props) {
@@ -44,60 +43,42 @@ export default function HomeRouteBrowser({ items }: Props) {
         [items]
     );
 
-    const [selectedCountry, setSelectedCountry] = useState<string>('ALL');
+    const [selectedCountry, setSelectedCountry] = useState<string | null>(null);
     const [selectedCity, setSelectedCity] = useState<string>('ALL');
 
-    // 依國家與城市篩選
+    const activeCountry =
+        selectedCountry && countries.includes(selectedCountry) ? selectedCountry : countries[0];
+
+    const availableCities = useMemo(() => {
+        return Array.from(
+            new Set(items.filter((item) => item.country === activeCountry).map((item) => item.city))
+        );
+    }, [items, activeCountry]);
+
+    const activeCity =
+        selectedCity !== 'ALL' && availableCities.includes(selectedCity) ? selectedCity : 'ALL';
+
     const filteredItems = useMemo(() => {
         return items.filter((item) => {
-            if (selectedCountry !== 'ALL' && item.country !== selectedCountry) return false;
-            if (selectedCity !== 'ALL' && item.city !== selectedCity) return false;
+            if (item.country !== activeCountry) return false;
+            if (activeCity !== 'ALL' && item.city !== activeCity) return false;
             return true;
         });
-    }, [items, selectedCountry, selectedCity]);
+    }, [items, activeCountry, activeCity]);
 
-    // 取得目前國家下有哪些城市標籤
-    const availableCities = useMemo(() => {
-        const pool =
-            selectedCountry === 'ALL'
-                ? items
-                : items.filter((i) => i.country === selectedCountry);
-        return Array.from(new Set(pool.map((i) => i.city)));
-    }, [items, selectedCountry]);
-
-    // 按「起點（機場／樞紐）」分組
-    const groupedByOrigin = useMemo(() => {
-        const groups = new Map<
-            string,
-            { origin: NodeMeta; destinations: RoutePreviewItem[] }
-        >();
-
-        for (const item of filteredItems) {
-            if (!groups.has(item.origin.code)) {
-                groups.set(item.origin.code, {
-                    origin: item.origin,
-                    destinations: [],
-                });
-            }
-            groups.get(item.origin.code)!.destinations.push(item);
-        }
-
-        return Array.from(groups.values());
-    }, [filteredItems]);
+    const countryGroups = useMemo(() => groupByCountry(filteredItems), [filteredItems]);
+    const showCityFilter = availableCities.length > 1;
 
     return (
         <div>
             {countries.length > 1 && (
                 <FilterRow
                     label="地區"
-                    value={selectedCountry}
-                    options={[
-                        { id: 'ALL', label: '全部' },
-                        ...countries.map((country) => ({
-                            id: country,
-                            label: COUNTRY_LABELS[country] || country.toUpperCase(),
-                        })),
-                    ]}
+                    value={activeCountry ?? ''}
+                    options={countries.map((country) => ({
+                        id: country,
+                        label: countryLabel(country),
+                    }))}
                     onChange={(next) => {
                         setSelectedCountry(next);
                         setSelectedCity('ALL');
@@ -105,10 +86,10 @@ export default function HomeRouteBrowser({ items }: Props) {
                 />
             )}
 
-            {availableCities.length > 1 && (
+            {showCityFilter && (
                 <FilterRow
                     label="城市"
-                    value={selectedCity}
+                    value={activeCity}
                     options={[
                         { id: 'ALL', label: '全部' },
                         ...availableCities.map((city) => ({
@@ -121,50 +102,89 @@ export default function HomeRouteBrowser({ items }: Props) {
                 />
             )}
 
-            <div className={countries.length > 1 || availableCities.length > 1 ? 'mt-8' : undefined}>
-                {groupedByOrigin.map(({ origin, destinations }) => (
-                    <section key={origin.code} className="mt-10 first:mt-0">
-                        <h2 className="text-[15px] font-medium">
-                            {origin.nameZh}
-                            <span className="ml-2 font-normal text-muted">{origin.nameEn}</span>
-                        </h2>
-                        <div className="mt-4 flex items-baseline text-[13px] text-muted">
-                            <span>目的地</span>
-                            <span className="ml-auto">單人 · 一件行李</span>
-                        </div>
-                        <ul className="mt-2 border-t border-line">
-                            {destinations.map((destItem) => (
-                                <li
-                                    key={`${destItem.country}/${destItem.city}/${destItem.routeSlug}`}
-                                    className="border-b border-line"
-                                >
-                                    <Link
-                                        href={`/${destItem.country}/${destItem.city}/${destItem.routeSlug}`}
-                                        className="-mx-3 grid grid-cols-[1fr_auto] items-baseline gap-x-6 px-3 py-4 hover:bg-foreground/[0.03]"
-                                    >
-                                        <span>
-                                            <span className="block text-[17px]">{destItem.dest.nameZh}</span>
-                                            <span className="mt-0.5 block text-[13px] text-muted">
-                                                {destItem.dest.nameEn} · {destItem.modesCount} 種方式
-                                            </span>
-                                        </span>
-                                        <span className="text-right text-[13px] leading-5 tabular-nums">
-                                            <span className="block">
-                                                {formatDuration(destItem.fastestMins)}
-                                            </span>
-                                            <span className="block text-muted">
-                                                {formatYen(destItem.cheapestFare)}
-                                            </span>
-                                        </span>
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
+            <div className={countries.length > 1 || showCityFilter ? 'mt-8' : undefined}>
+                {countryGroups.map((country) => (
+                    <section key={country.country} className="mt-12 first:mt-0">
+                        <h2 className="text-[1.25rem] font-medium">{countryName(country.country)}</h2>
+                        {country.cities.map((city) => (
+                            <div key={city.city}>
+                                {country.cities.length > 1 && (
+                                    <h3 className="mt-8 text-[13px] text-muted">
+                                        {CITY_LABELS[city.city] || city.city}
+                                    </h3>
+                                )}
+                                {city.origins.map((originGroup) => (
+                                    <AirportRouteGroup
+                                        key={originGroup.origin.code}
+                                        origin={originGroup.origin}
+                                        destinations={originGroup.destinations}
+                                    />
+                                ))}
+                            </div>
+                        ))}
                     </section>
                 ))}
             </div>
         </div>
     );
+}
+
+function countryName(country: string): string {
+    return COUNTRY_NAMES[country] || country.toUpperCase();
+}
+
+function countryLabel(country: string): string {
+    return COUNTRY_LABELS[country] || countryName(country);
+}
+
+interface OriginGroup {
+    origin: NodeMeta;
+    destinations: RoutePreviewItem[];
+}
+
+interface CityGroup {
+    city: string;
+    origins: OriginGroup[];
+}
+
+interface CountryGroup {
+    country: string;
+    cities: CityGroup[];
+}
+
+function groupByCountry(items: RoutePreviewItem[]): CountryGroup[] {
+    const countries: CountryGroup[] = [];
+    const countryIndex = new Map<string, CountryGroup>();
+    const cityIndex = new Map<string, CityGroup>();
+    const originIndex = new Map<string, OriginGroup>();
+
+    for (const item of items) {
+        let country = countryIndex.get(item.country);
+        if (!country) {
+            country = { country: item.country, cities: [] };
+            countryIndex.set(item.country, country);
+            countries.push(country);
+        }
+
+        const cityKey = `${item.country}/${item.city}`;
+        let city = cityIndex.get(cityKey);
+        if (!city) {
+            city = { city: item.city, origins: [] };
+            cityIndex.set(cityKey, city);
+            country.cities.push(city);
+        }
+
+        const originKey = `${cityKey}/${item.origin.code}`;
+        let origin = originIndex.get(originKey);
+        if (!origin) {
+            origin = { origin: item.origin, destinations: [] };
+            originIndex.set(originKey, origin);
+            city.origins.push(origin);
+        }
+        origin.destinations.push(item);
+    }
+
+    return countries;
 }
 
 function FilterRow({

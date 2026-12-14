@@ -32,10 +32,9 @@ export default function HomePage() {
 
   return (
     <main className="pb-16 pt-10">
-      <h1 className="text-[1.75rem] font-medium leading-tight">機場進城</h1>
-      <p className="mt-4 max-w-prose text-[15px] leading-7 text-muted">
+      <h1 className="max-w-prose text-[1.75rem] font-medium leading-tight">
         時間含等車、轉乘和拖行李。
-      </p>
+      </h1>
 
       {items.length === 0 ? (
         <p className="mt-10 text-[15px] text-muted">還沒有路線。</p>

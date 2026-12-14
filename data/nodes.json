@@ -169,5 +169,95 @@
     "country": "jp",
     "city": "okinawa",
     "currency": "JPY"
+  },
+  "TPE": {
+    "code": "TPE",
+    "nameZh": "桃園機場",
+    "nameEn": "Taoyuan Airport",
+    "slug": "taoyuan-airport",
+    "country": "tw",
+    "city": "taipei",
+    "currency": "TWD"
+  },
+  "TAIPEI_STN": {
+    "code": "TAIPEI_STN",
+    "nameZh": "台北車站",
+    "nameEn": "Taipei Main Station",
+    "slug": "taipei-main-station",
+    "country": "tw",
+    "city": "taipei",
+    "currency": "TWD"
+  },
+  "XIMEN": {
+    "code": "XIMEN",
+    "nameZh": "西門町",
+    "nameEn": "Ximending",
+    "slug": "ximending",
+    "country": "tw",
+    "city": "taipei",
+    "currency": "TWD"
+  },
+  "XINYI": {
+    "code": "XINYI",
+    "nameZh": "信義區",
+    "nameEn": "Xinyi District",
+    "slug": "xinyi-district",
+    "country": "tw",
+    "city": "taipei",
+    "currency": "TWD"
+  },
+  "TAICHUNG_STN": {
+    "code": "TAICHUNG_STN",
+    "nameZh": "台中車站",
+    "nameEn": "Taichung Station",
+    "slug": "taichung-station",
+    "country": "tw",
+    "city": "taichung",
+    "currency": "TWD"
+  },
+  "KAOHSIUNG": {
+    "code": "KAOHSIUNG",
+    "nameZh": "高雄左營／市區",
+    "nameEn": "Kaohsiung Zuoying",
+    "slug": "kaohsiung",
+    "country": "tw",
+    "city": "kaohsiung",
+    "currency": "TWD"
+  },
+  "RMQ": {
+    "code": "RMQ",
+    "nameZh": "台中國際機場",
+    "nameEn": "Taichung International Airport",
+    "slug": "taichung-airport",
+    "country": "tw",
+    "city": "taichung",
+    "currency": "TWD"
+  },
+  "KHH": {
+    "code": "KHH",
+    "nameZh": "高雄小港機場",
+    "nameEn": "Kaohsiung International Airport",
+    "slug": "kaohsiung-international-airport",
+    "country": "tw",
+    "city": "kaohsiung",
+    "currency": "TWD"
+  },
+  "FENGJIA": {
+    "code": "FENGJIA",
+    "nameZh": "逢甲商圈",
+    "nameEn": "Fengjia Night Market",
+    "slug": "fengjia-night-market",
+    "country": "tw",
+    "city": "taichung",
+    "currency": "TWD"
+  },
+  "KAOHSIUNG_STN": {
+    "code": "KAOHSIUNG_STN",
+    "nameZh": "高雄車站／美麗島",
+    "nameEn": "Kaohsiung Main Station",
+    "slug": "kaohsiung-main-station",
+    "country": "tw",
+    "city": "kaohsiung",
+    "currency": "TWD"
   }
 }

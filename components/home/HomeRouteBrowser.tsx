@@ -21,20 +21,18 @@ const CITY_LABELS: Record<string, string> = {
     hokkaido: '北海道',
     fukuoka: '福岡',
     okinawa: '沖繩',
-    seoul: '首爾',
+    // seoul: '首爾',
+
     taipei: '台北',
+    taichung: '台中',
+    kaohsiung: '高雄',
 };
 
 const COUNTRY_NAMES: Record<string, string> = {
     jp: '日本',
     kr: '韓國',
     tw: '台灣',
-};
-
-const COUNTRY_LABELS: Record<string, string> = {
-    jp: '🇯🇵 日本',
-    kr: '🇰🇷 韓國',
-    tw: '🇹🇼 台灣',
+    th: '泰國',
 };
 
 export default function HomeRouteBrowser({ items }: Props) {
@@ -77,7 +75,7 @@ export default function HomeRouteBrowser({ items }: Props) {
                     value={activeCountry ?? ''}
                     options={countries.map((country) => ({
                         id: country,
-                        label: countryLabel(country),
+                        label: COUNTRY_NAMES[country],
                     }))}
                     onChange={(next) => {
                         setSelectedCountry(next);
@@ -133,9 +131,9 @@ function countryName(country: string): string {
     return COUNTRY_NAMES[country] || country.toUpperCase();
 }
 
-function countryLabel(country: string): string {
-    return COUNTRY_LABELS[country] || countryName(country);
-}
+// function countryLabel(country: string): string {
+//     return COUNTRY_LABELS[country] || countryName(country);
+// }
 
 interface OriginGroup {
     origin: NodeMeta;

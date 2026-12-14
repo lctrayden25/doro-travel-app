@@ -1,69 +1,49 @@
-import Image from "next/image";
+import HomeRouteBrowser, { type RoutePreviewItem } from '@/components/home/HomeRouteBrowser';
+import { calculateRoutes } from '@/lib/calculator-engine';
+import { getAllRoutePairs } from '@/lib/data-loader';
 
-export default function Home() {
+const BASELINE = { adults: 1, children: 0, luggage: 1 };
+
+export default function HomePage() {
+  const items: RoutePreviewItem[] = [];
+
+  for (const pair of getAllRoutePairs()) {
+    const results = calculateRoutes(pair.routes, BASELINE);
+    if (results.length === 0) continue;
+
+    const fastest = results.reduce((best, item) =>
+      item.totalMins < best.totalMins ? item : best
+    );
+    const cheapest = results.reduce((best, item) =>
+      item.totalFare < best.totalFare ? item : best
+    );
+
+    items.push({
+      country: pair.country,
+      city: pair.city,
+      routeSlug: pair.routeSlug,
+      origin: pair.origin,
+      dest: pair.dest,
+      modesCount: pair.routes.length,
+      fastestMins: fastest.totalMins,
+      cheapestFare: cheapest.totalFare,
+    });
+  }
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="pb-16 pt-10">
+      <h1 className="text-[1.75rem] font-medium leading-tight">機場進城</h1>
+      <p className="mt-4 max-w-prose text-[15px] leading-7 text-muted">
+        時間含等車、轉乘和拖行李。
+      </p>
+
+      {items.length === 0 ? (
+        <p className="mt-10 text-[15px] text-muted">還沒有路線。</p>
+      ) : (
+        <div className="mt-8">
+          <HomeRouteBrowser items={items} />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      )}
+    </main>
   );
 }

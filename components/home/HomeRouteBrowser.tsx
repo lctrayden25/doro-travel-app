@@ -21,7 +21,6 @@ const CITY_LABELS: Record<string, string> = {
     // 日本
     tokyo: '東京',
     osaka: '關西',
-    kansai: '關西',
     kyoto: '京都',
     kobe: '神戶',
     sapporo: '北海道',

@@ -2,6 +2,7 @@ import HomeRouteBrowser, { type RoutePreviewItem } from '@/components/home/HomeR
 import { calculateRoutes } from '@/lib/calculator-engine';
 import { getAllRoutePairs } from '@/lib/data-loader';
 import { getExchangeRates } from '@/lib/exchange-rate';
+import { HERO_IMAGE } from '@/lib/place-image';
 
 const BASELINE = { adults: 1, children: 0, luggage: 1 };
 
@@ -33,15 +34,22 @@ export default async function HomePage() {
   }
 
   return (
-    <main className="pb-16 pt-10">
-      <h1 className="max-w-prose text-[1.75rem] font-medium leading-tight">
-        時間含等車、轉乘和拖行李。
-      </h1>
+    <main className="pb-16 pt-6">
+      <section className="relative overflow-hidden rounded-3xl">
+        <img src={HERO_IMAGE} alt="" className="h-56 w-full object-cover sm:h-72" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/10" />
+        <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-7">
+          <p className="text-[13px] font-medium text-white/80">機場到市區</p>
+          <h1 className="mt-1 max-w-xl text-balance text-[1.65rem] font-semibold leading-snug sm:text-[2rem]">
+            時間含等車、轉乘和拖行李。
+          </h1>
+        </div>
+      </section>
 
       {items.length === 0 ? (
         <p className="mt-10 text-[15px] text-muted">還沒有路線。</p>
       ) : (
-        <div className="mt-8">
+        <div className="mt-6">
           <HomeRouteBrowser items={items} rates={rates} />
         </div>
       )}

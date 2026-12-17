@@ -8,6 +8,7 @@ import { calculateRoutes } from '@/lib/calculator-engine';
 import { getExchangeRates } from '@/lib/exchange-rate';
 import { getAllRoutePairs, getRoutePairByParams } from '@/lib/data-loader';
 import { formatFare } from '@/lib/format';
+import { placeImage } from '@/lib/place-image';
 
 interface PageProps {
     params: Promise<{
@@ -39,7 +40,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default function RouteSeoPage({ params }: PageProps) {
     return (
         <main className="pb-16 pt-8">
-            <Link href="/" className="text-[13px] text-muted hover:text-foreground">
+            <Link href="/" className="inline-flex items-center gap-1 text-[13px] font-medium text-muted hover:text-accent">
+                <span aria-hidden>←</span>
                 全部路線
             </Link>
             <Suspense fallback={<p className="mt-8 text-[15px] text-muted">正在讀這條路線。</p>}>
@@ -99,30 +101,39 @@ async function RouteBody({ params }: PageProps) {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
             />
 
+            <section className="relative mt-6 overflow-hidden rounded-3xl">
+                <img
+                    src={placeImage(pair.origin.code)}
+                    alt=""
+                    className="h-56 w-full object-cover sm:h-72"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                <header className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-7">
+                    <p className="text-[13px] text-white/80">
+                        {pair.origin.nameEn} → {pair.dest.nameEn}
+                    </p>
+                    <h1 className="mt-1 text-balance text-[1.65rem] font-semibold leading-snug sm:text-[2rem]">
+                        {pair.origin.nameZh} → {pair.dest.nameZh}
+                    </h1>
+                </header>
+            </section>
+
             <RouteSchematic origin={pair.origin.nameZh} dest={pair.dest.nameZh} />
 
-            <header className="mt-6">
-                <p className="text-[13px] text-muted">
-                    {pair.origin.nameEn} → {pair.dest.nameEn}
-                </p>
-                <h1 className="mt-1 text-[1.75rem] font-medium leading-tight">
-                    {pair.origin.nameZh} → {pair.dest.nameZh}
-                </h1>
-                <p className="mt-4 max-w-prose text-[15px] leading-7 text-muted">
-                    時間含等車、轉乘和拖行李。下面先以 2 位成人、2 件行李計算。
-                </p>
-            </header>
+            <p className="mt-4 max-w-prose text-[15px] leading-7 text-muted">
+                時間含等車、轉乘和拖行李。下面先以 2 位成人、2 件行李計算。
+            </p>
 
             <div className="mt-8">
                 <TransportCalculator routes={pair.routes} rates={rates} />
             </div>
 
-            <section className="mt-14">
-                <h2 className="text-[13px] text-muted">常見問題</h2>
-                <dl className="mt-3 border-t border-line">
+            <section className="mt-12">
+                <h2 className="text-[18px] font-semibold">常見問題</h2>
+                <dl className="mt-3 overflow-hidden rounded-2xl bg-card shadow-[0_8px_24px_rgba(0,0,0,0.06)]">
                     {faqSchema.mainEntity.map((item) => (
-                        <div key={item.name} className="border-b border-line py-4">
-                            <dt className="text-[15px]">{item.name}</dt>
+                        <div key={item.name} className="border-b border-line px-4 py-4 last:border-b-0">
+                            <dt className="text-[15px] font-medium">{item.name}</dt>
                             <dd className="mt-1.5 text-[15px] leading-7 text-muted">
                                 {item.acceptedAnswer.text}
                             </dd>

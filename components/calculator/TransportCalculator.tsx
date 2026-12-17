@@ -32,9 +32,9 @@ export default function TransportCalculator({ routes, rates }: Props) {
 
     return (
         <div>
-            <h2 className="text-[13px] text-muted">依人數計算</h2>
+            <h2 className="text-[15px] font-semibold">依人數計算</h2>
 
-            <div className="mt-3 divide-y divide-line border-y border-line">
+            <div className="mt-3 divide-y divide-line rounded-2xl bg-card px-4 shadow-[0_8px_24px_rgba(0,0,0,0.06)]">
                 <Stepper
                     label="成人"
                     hint="12 歲以上"
@@ -77,7 +77,7 @@ export default function TransportCalculator({ routes, rates }: Props) {
                 </p>
             )}
 
-            <div className="mt-6 border-t border-line">
+            <div className="mt-5 flex flex-col gap-3">
                 {results.map((item) => (
                     <RouteOptionCard
                         key={item.route_id}
@@ -116,25 +116,23 @@ function Stepper({
                 <div className="text-[15px]">{label}</div>
                 <div className="text-[13px] text-muted">{hint}</div>
             </div>
-            <div className="flex items-center border border-line">
+            <div className="flex items-center gap-2">
                 <button
                     type="button"
                     aria-label={`減少${label}`}
                     onClick={() => onChange(Math.max(min, value - 1))}
                     disabled={value <= min}
-                    className="flex h-8 w-8 items-center justify-center text-base disabled:text-muted/40"
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-base text-accent disabled:text-muted/40"
                 >
                     −
                 </button>
-                <span className="w-8 border-x border-line text-center text-[15px] tabular-nums leading-8">
-                    {value}
-                </span>
+                <span className="w-6 text-center text-[15px] font-semibold tabular-nums">{value}</span>
                 <button
                     type="button"
                     aria-label={`增加${label}`}
                     onClick={() => onChange(Math.min(max, value + 1))}
                     disabled={value >= max}
-                    className="flex h-8 w-8 items-center justify-center text-base disabled:text-muted/40"
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-base text-accent disabled:text-muted/40"
                 >
                     +
                 </button>
@@ -157,8 +155,8 @@ function Segmented<T extends string>({
     return (
         <div className="flex items-center gap-3">
             <span className="text-[13px] text-muted">{label}</span>
-            <div className="flex border border-line" role="group" aria-label={label}>
-                {options.map((option, index) => {
+            <div className="flex flex-wrap gap-2" role="group" aria-label={label}>
+                {options.map((option) => {
                     const selected = value === option.id;
                     return (
                         <button
@@ -166,11 +164,9 @@ function Segmented<T extends string>({
                             type="button"
                             aria-pressed={selected}
                             onClick={() => onChange(option.id)}
-                            className={`min-h-8 px-3 text-[13px] ${index > 0 ? 'border-l border-line' : ''
-                                } ${selected
-                                    ? 'bg-foreground text-background'
-                                    : 'hover:bg-foreground/[0.04]'
-                                }`}
+                            className={`min-h-8 rounded-full px-3 text-[13px] font-medium ${
+                                selected ? 'bg-accent text-white' : 'bg-card text-foreground hover:bg-[#fff7f2]'
+                            }`}
                         >
                             {option.label}
                         </button>

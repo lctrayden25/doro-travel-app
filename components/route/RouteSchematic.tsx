@@ -5,23 +5,12 @@ interface Props {
 
 export default function RouteSchematic({ origin, dest }: Props) {
     return (
-        <div className="mt-6 bg-[#e7eef2]" aria-hidden>
-            <svg viewBox="0 0 640 92" className="h-[92px] w-full" style={{ fontFamily: 'inherit' }}>
-                <path
-                    d="M72 62 C 200 62, 260 30, 320 36 S 460 66, 568 42"
-                    fill="none"
-                    stroke="var(--accent)"
-                    strokeWidth="2.5"
-                />
-                <circle cx="72" cy="62" r="5" fill="var(--foreground)" />
-                <circle cx="568" cy="42" r="5" fill="var(--accent)" />
-                <text x="16" y="82" fill="var(--foreground)" fontSize="13">
-                    {origin}
-                </text>
-                <text x="624" y="22" fill="var(--foreground)" fontSize="13" textAnchor="end">
-                    {dest}
-                </text>
-            </svg>
+        <div className="mt-4 flex items-center gap-3 rounded-2xl bg-card px-4 py-3 shadow-[0_8px_24px_rgba(0,0,0,0.06)]" aria-hidden>
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-foreground" />
+            <span className="min-w-0 truncate text-[14px] font-medium">{origin}</span>
+            <span className="h-px min-w-8 flex-1 bg-accent" />
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-accent" />
+            <span className="min-w-0 truncate text-[14px] font-medium">{dest}</span>
         </div>
     );
 }

@@ -108,7 +108,7 @@ export default function HomeRouteBrowser({ items, rates }: Props) {
             <div className={countries.length > 1 || showCityFilter ? 'mt-8' : undefined}>
                 {countryGroups.map((country) => (
                     <section key={country.country} className="mt-12 first:mt-0">
-                        <h2 className="text-[1.25rem] font-medium">{countryName(country.country)}</h2>
+                        <h2 className="text-[1.35rem] font-semibold">{countryName(country.country)}</h2>
                         {country.cities.map((city) => (
                             <div key={city.city}>
                                 {country.cities.length > 1 && (
@@ -206,10 +206,10 @@ function FilterRow({
     className?: string;
 }) {
     return (
-        <div className={`flex flex-wrap items-center gap-3 ${className ?? ''}`}>
-            <span className="text-[13px] text-muted">{label}</span>
-            <div className="flex flex-wrap border border-line" role="group" aria-label={label}>
-                {options.map((option, index) => {
+        <div className={className}>
+            <div className="mb-2 text-[12px] font-medium text-muted">{label}</div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label={label}>
+                {options.map((option) => {
                     const selected = value === option.id;
                     return (
                         <button
@@ -217,8 +217,11 @@ function FilterRow({
                             type="button"
                             aria-pressed={selected}
                             onClick={() => onChange(option.id)}
-                            className={`min-h-8 px-3 text-[13px] ${index > 0 ? 'border-l border-line' : ''} ${selected ? 'bg-foreground text-background' : 'hover:bg-foreground/[0.04]'
-                                }`}
+                            className={`min-h-9 rounded-full px-4 text-[14px] font-medium ${
+                                selected
+                                    ? 'bg-accent text-white'
+                                    : 'bg-card text-foreground shadow-[0_1px_4px_rgba(0,0,0,0.06)] hover:bg-[#fff7f2]'
+                            }`}
                         >
                             {option.label}
                         </button>

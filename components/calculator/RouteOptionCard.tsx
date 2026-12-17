@@ -22,28 +22,28 @@ export default function RouteOptionCard({ route, currency, fxRate }: Props) {
     const charterWins = route.badges.includes('CHARTER_BEATS_TRAIN');
 
     return (
-        <article className="relative border-b border-line py-5">
-            {charterWins && (
-                <span aria-hidden className="absolute -left-3 bottom-4 top-4 w-0.5 bg-accent" />
-            )}
-
+        <article className="rounded-2xl bg-card p-4 shadow-[0_8px_24px_rgba(0,0,0,0.06)]">
             <div className="flex items-start gap-3">
                 <ModeIcon isCharter={route.is_charter} modeName={route.mode_name} />
                 <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
                     <div className="min-w-0">
                         {marks.length > 0 && (
-                            <p className="mb-1 text-[13px]">
-                                {marks.map((mark, index) => (
-                                    <span key={mark.id}>
-                                        {index > 0 && <span className="text-muted"> · </span>}
-                                        <span className={mark.tone === 'accent' ? 'text-accent' : 'text-muted'}>
-                                            {mark.text}
-                                        </span>
+                            <p className="mb-1.5 flex flex-wrap gap-1.5">
+                                {marks.map((mark) => (
+                                    <span
+                                        key={mark.id}
+                                        className={`rounded-full px-2 py-0.5 text-[12px] font-medium ${
+                                            mark.tone === 'accent'
+                                                ? 'bg-[#fff1e8] text-accent'
+                                                : 'bg-[#f5f5f5] text-muted'
+                                        }`}
+                                    >
+                                        {mark.text}
                                     </span>
                                 ))}
                             </p>
                         )}
-                        <h3 className="text-[17px] font-medium leading-snug break-words">
+                        <h3 className="text-[16px] font-semibold leading-snug break-words">
                             {route.mode_name}
                             {route.is_charter && route.vehiclesNeeded > 1 && (
                                 <span className="font-normal text-muted"> · {route.vehiclesNeeded} 台</span>
@@ -51,20 +51,21 @@ export default function RouteOptionCard({ route, currency, fxRate }: Props) {
                         </h3>
                     </div>
                     <div className="shrink-0 sm:text-right">
-                        <div className="text-[13px] tabular-nums text-muted">
+                        <div className="inline-flex items-center gap-1 text-[13px] tabular-nums text-muted">
+                            <ClockMark />
                             {formatDuration(route.totalMins)}
                         </div>
-                        <div className="text-xl font-medium tabular-nums">
+                        <div className="text-[22px] font-semibold tabular-nums leading-tight text-accent">
                             {formatFare(route.totalFare, currency, fxRate)}
                         </div>
-                        <div className="text-[13px] tabular-nums text-muted">
+                        <div className="text-[12px] tabular-nums text-muted">
                             每人 {formatFare(route.perPersonFare, currency, fxRate)}
                         </div>
                     </div>
                 </div>
             </div>
 
-            <p className="mt-2 text-[13px] leading-5 text-muted">
+            <p className="mt-3 text-[13px] leading-5 text-muted">
                 {route.transfers === 0 ? '直達' : `轉 ${route.transfers} 次`}
                 {' · '}
                 行李 {route.luggage_score}／5
@@ -79,7 +80,7 @@ export default function RouteOptionCard({ route, currency, fxRate }: Props) {
                 <p className="mt-1 text-[13px] leading-5 text-muted">{route.notes}</p>
             )}
             {charterWins && route.savingsVsTrain > 0 && (
-                <p className="mt-1 text-[13px] text-accent">
+                <p className="mt-1 text-[13px] font-medium text-accent">
                     比機場特急少 {formatFare(route.savingsVsTrain, currency, fxRate)}
                 </p>
             )}
@@ -93,10 +94,19 @@ export default function RouteOptionCard({ route, currency, fxRate }: Props) {
                 }
                 target="_blank"
                 rel="noopener noreferrer sponsored"
-                className="mt-2 inline-block text-[13px] text-muted underline underline-offset-4 hover:text-foreground"
+                className="mt-4 inline-flex min-h-9 items-center rounded-full bg-accent px-4 text-[13px] font-semibold text-white hover:bg-[#e55200]"
             >
                 {route.is_charter ? '查詢專車' : '查詢車票'}
             </a>
         </article>
+    );
+}
+
+function ClockMark() {
+    return (
+        <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden>
+            <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="1.8" />
+            <path d="M12 8v4.5l3 2" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
     );
 }

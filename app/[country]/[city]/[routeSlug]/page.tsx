@@ -30,8 +30,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const pair = getRoutePairByParams(country, city, routeSlug);
     if (!pair) return {};
 
-    const title = `${pair.origin.nameZh}到${pair.dest.nameZh}交通時間與票價試算｜電車 vs 包車分攤比較`;
-    const description = `比較${pair.origin.nameZh}前往${pair.dest.nameZh}的所有交通方式。輸入同行人數與大件行李數，計算等車轉乘後的耗時，看幾個人搭機場接送比電車划算。`;
+    const title = `${pair.origin.nameZh}到${pair.dest.nameZh}交通時間與票價`;
+    const description = `比較${pair.origin.nameZh}前往${pair.dest.nameZh}的交通方式。時間含等車、轉乘和拖行李，可依人數與行李試算。`;
 
     return { title, description };
 }

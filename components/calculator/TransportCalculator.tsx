@@ -1,7 +1,8 @@
 'use client';
 
 import { Minus, Plus } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { startTransition, useMemo, useState } from 'react';
+import TabTransition from '@/components/ui/TabTransition';
 import { calculateRoutes } from '@/lib/calculator-engine';
 import type { ExchangeRates } from '@/lib/exchange-rate';
 import { useCurrency } from '@/provider/CurrencyProvider';
@@ -67,7 +68,9 @@ export default function TransportCalculator({ routes, rates }: Props) {
                     label="排序"
                     value={sortBy}
                     options={SORTS.map((item) => ({ id: item.id, label: item.label }))}
-                    onChange={setSortBy}
+                    onChange={(next) => {
+                        startTransition(() => setSortBy(next));
+                    }}
                 />
             </div>
             {currency !== 'HKD' && (
@@ -78,6 +81,7 @@ export default function TransportCalculator({ routes, rates }: Props) {
                 </p>
             )}
 
+            <TabTransition transitionKey={sortBy}>
             <div className="mt-5 flex flex-col gap-3">
                 {results.map((item) => (
                     <RouteOptionCard
@@ -88,6 +92,7 @@ export default function TransportCalculator({ routes, rates }: Props) {
                     />
                 ))}
             </div>
+            </TabTransition>
         </div>
     );
 }

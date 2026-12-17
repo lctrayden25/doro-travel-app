@@ -11,6 +11,7 @@ import { getExchangeRates } from '@/lib/exchange-rate';
 import { getAllRoutePairs, getRoutePairByParams } from '@/lib/data-loader';
 import { formatFare } from '@/lib/format';
 import { CONTENT_IMAGE_SIZES, placeImage } from '@/lib/place-image';
+import PageTransition from '@/components/ui/PageTransition';
 
 interface PageProps {
     params: Promise<{
@@ -41,6 +42,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default function RouteSeoPage({ params }: PageProps) {
     return (
+        <PageTransition>
         <main className="pb-16 pt-8">
             <Link href="/" className="inline-flex items-center gap-1 text-[13px] font-medium text-muted hover:text-accent">
                 <ArrowLeft size={14} aria-hidden />
@@ -50,6 +52,7 @@ export default function RouteSeoPage({ params }: PageProps) {
                 <RouteBody params={params} />
             </Suspense>
         </main>
+        </PageTransition>
     );
 }
 

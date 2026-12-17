@@ -1,6 +1,7 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { startTransition, useMemo, useState } from 'react';
+import TabTransition from '@/components/ui/TabTransition';
 import { NodeMeta } from '@/lib/data-loader';
 import type { ExchangeRates } from '@/lib/exchange-rate';
 import { useCurrency } from '@/provider/CurrencyProvider';
@@ -110,8 +111,10 @@ export default function HomeRouteBrowser({ items, rates }: Props) {
                         label: COUNTRY_NAMES[country],
                     }))}
                     onChange={(next) => {
-                        setSelectedCountry(next);
-                        setSelectedCity('ALL');
+                        startTransition(() => {
+                            setSelectedCountry(next);
+                            setSelectedCity('ALL');
+                        });
                     }}
                 />
             )}
@@ -127,11 +130,14 @@ export default function HomeRouteBrowser({ items, rates }: Props) {
                             label: CITY_LABELS[city] || city,
                         })),
                     ]}
-                    onChange={setSelectedCity}
+                    onChange={(next) => {
+                        startTransition(() => setSelectedCity(next));
+                    }}
                     className={countries.length > 1 ? 'mt-3' : undefined}
                 />
             )}
 
+            <TabTransition transitionKey={`${activeCountry ?? ''}/${activeCity}`}>
             <div className={countries.length > 1 || showCityFilter ? 'mt-8' : undefined}>
                 {countryGroups.map((country) => (
                     <section key={country.country} className="mt-12 first:mt-0">
@@ -157,6 +163,7 @@ export default function HomeRouteBrowser({ items, rates }: Props) {
                     </section>
                 ))}
             </div>
+            </TabTransition>
         </div>
     );
 }

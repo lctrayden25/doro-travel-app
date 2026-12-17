@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import HomeRouteBrowser, { type RoutePreviewItem } from '@/components/home/HomeRouteBrowser';
+import PageTransition from '@/components/ui/PageTransition';
 import { calculateRoutes } from '@/lib/calculator-engine';
 import { getAllRoutePairs } from '@/lib/data-loader';
 import { getExchangeRates } from '@/lib/exchange-rate';
@@ -35,6 +36,7 @@ export default async function HomePage() {
   }
 
   return (
+    <PageTransition>
     <main className="pb-16 pt-6">
       <section className="relative h-56 overflow-hidden rounded-3xl sm:h-72">
         <Image
@@ -62,5 +64,6 @@ export default async function HomePage() {
         </div>
       )}
     </main>
+    </PageTransition>
   );
 }

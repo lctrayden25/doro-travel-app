@@ -8,6 +8,11 @@ const AIRPORT_IMAGES: Record<string, string> = {
     TPE: '/images/airport-tpe.jpg',
     RMQ: '/images/airport-rmq.jpg',
     KHH: '/images/airport-khh.jpg',
+    ICN: '/images/airport-icn.jpg',
+    BKK: '/images/airport-bkk.jpg',
+    DMK: '/images/airport-dmk.jpg',
+    HKT: '/images/airport-hkt.jpg',
+    CNX: '/images/airport-cnx.jpg',
 };
 
 export const HERO_IMAGE = '/images/hero-airport.jpg';

@@ -1,39 +1,48 @@
 {
-  "NRT": {
-    "code": "NRT",
-    "nameZh": "成田機場",
-    "nameEn": "Narita Airport",
-    "slug": "narita-airport",
-    "country": "jp",
-    "city": "tokyo",
-    "currency": "JPY"
+  "HKG": {
+    "code": "HKG",
+    "nameZh": "香港國際機場",
+    "nameEn": "Hong Kong Airport",
+    "slug": "hong-kong-airport",
+    "country": "hk",
+    "city": "hong-kong",
+    "currency": "HKD"
   },
-  "HND": {
-    "code": "HND",
-    "nameZh": "羽田機場",
-    "nameEn": "Haneda Airport",
-    "slug": "haneda-airport",
-    "country": "jp",
-    "city": "tokyo",
-    "currency": "JPY"
+  "TSIM_SHA_TSUI": {
+    "code": "TSIM_SHA_TSUI",
+    "nameZh": "尖沙咀",
+    "nameEn": "Tsim Sha Tsui",
+    "slug": "tsim-sha-tsui",
+    "country": "hk",
+    "city": "hong-kong",
+    "currency": "HKD"
   },
-  "SHINJUKU": {
-    "code": "SHINJUKU",
-    "nameZh": "新宿",
-    "nameEn": "Shinjuku",
-    "slug": "shinjuku",
-    "country": "jp",
-    "city": "tokyo",
-    "currency": "JPY"
+  "MONG_KOK": {
+    "code": "MONG_KOK",
+    "nameZh": "旺角",
+    "nameEn": "Mong Kok",
+    "slug": "mong-kok",
+    "country": "hk",
+    "city": "hong-kong",
+    "currency": "HKD"
   },
-  "SHIBUYA": {
-    "code": "SHIBUYA",
-    "nameZh": "澀谷",
-    "nameEn": "Shibuya",
-    "slug": "shibuya",
-    "country": "jp",
-    "city": "tokyo",
-    "currency": "JPY"
+  "CENTRAL": {
+    "code": "CENTRAL",
+    "nameZh": "中環／香港站",
+    "nameEn": "Central Hong Kong Station",
+    "slug": "central",
+    "country": "hk",
+    "city": "hong-kong",
+    "currency": "HKD"
+  },
+  "CAUSEWAY_BAY": {
+    "code": "CAUSEWAY_BAY",
+    "nameZh": "銅鑼灣",
+    "nameEn": "Causeway Bay",
+    "slug": "causeway-bay",
+    "country": "hk",
+    "city": "hong-kong",
+    "currency": "HKD"
   },
   "TOKYO": {
     "code": "TOKYO",
@@ -367,5 +376,167 @@
     "country": "th",
     "city": "chiang-mai",
     "currency": "THB"
+  },
+  "SGN": {
+    "code": "SGN",
+    "nameZh": "新山一機場",
+    "nameEn": "Tan Son Nhat Airport",
+    "slug": "tan-son-nhat-airport",
+    "country": "vn",
+    "city": "ho-chi-minh",
+    "currency": "VND"
+  },
+  "HCM_D1": {
+    "code": "HCM_D1",
+    "nameZh": "胡志明市第一郡",
+    "nameEn": "District 1 Ben Thanh",
+    "slug": "district-1",
+    "country": "vn",
+    "city": "ho-chi-minh",
+    "currency": "VND"
+  },
+  "HAN": {
+    "code": "HAN",
+    "nameZh": "內排國際機場",
+    "nameEn": "Noi Bai Airport",
+    "slug": "noi-bai-airport",
+    "country": "vn",
+    "city": "hanoi",
+    "currency": "VND"
+  },
+  "HANOI_OLD": {
+    "code": "HANOI_OLD",
+    "nameZh": "河內還劍湖／老城區",
+    "nameEn": "Hanoi Old Quarter",
+    "slug": "hanoi-old-quarter",
+    "country": "vn",
+    "city": "hanoi",
+    "currency": "VND"
+  },
+  "DAD": {
+    "code": "DAD",
+    "nameZh": "峴港國際機場",
+    "nameEn": "Da Nang Airport",
+    "slug": "da-nang-airport",
+    "country": "vn",
+    "city": "da-nang",
+    "currency": "VND"
+  },
+  "DANANG_BEACH": {
+    "code": "DANANG_BEACH",
+    "nameZh": "峴港市區／美溪海灘",
+    "nameEn": "My Khe Beach",
+    "slug": "my-khe-beach",
+    "country": "vn",
+    "city": "da-nang",
+    "currency": "VND"
+  },
+  "HOIAN": {
+    "code": "HOIAN",
+    "nameZh": "會安古鎮",
+    "nameEn": "Hoi An Ancient Town",
+    "slug": "hoi-an",
+    "country": "vn",
+    "city": "da-nang",
+    "currency": "VND"
+  },
+  "PQC": {
+    "code": "PQC",
+    "nameZh": "富國國際機場",
+    "nameEn": "Phu Quoc Airport",
+    "slug": "phu-quoc-airport",
+    "country": "vn",
+    "city": "phu-quoc",
+    "currency": "VND"
+  },
+  "PQ_CENTER": {
+    "code": "PQ_CENTER",
+    "nameZh": "富國島陽東鎮",
+    "nameEn": "Duong Dong Town",
+    "slug": "duong-dong",
+    "country": "vn",
+    "city": "phu-quoc",
+    "currency": "VND"
+  },
+  "KUL": {
+    "code": "KUL",
+    "nameZh": "吉隆坡國際機場",
+    "nameEn": "Kuala Lumpur Airport",
+    "slug": "kuala-lumpur-airport",
+    "country": "my",
+    "city": "kuala-lumpur",
+    "currency": "MYR"
+  },
+  "KL_SENTRAL": {
+    "code": "KL_SENTRAL",
+    "nameZh": "吉隆坡中央車站",
+    "nameEn": "KL Sentral",
+    "slug": "kl-sentral",
+    "country": "my",
+    "city": "kuala-lumpur",
+    "currency": "MYR"
+  },
+  "KLCC": {
+    "code": "KLCC",
+    "nameZh": "雙峰塔／武吉免登",
+    "nameEn": "KLCC Bukit Bintang",
+    "slug": "klcc-bukit-bintang",
+    "country": "my",
+    "city": "kuala-lumpur",
+    "currency": "MYR"
+  },
+  "PEN": {
+    "code": "PEN",
+    "nameZh": "檳城國際機場",
+    "nameEn": "Penang Airport",
+    "slug": "penang-airport",
+    "country": "my",
+    "city": "penang",
+    "currency": "MYR"
+  },
+  "GEORGETOWN": {
+    "code": "GEORGETOWN",
+    "nameZh": "檳城喬治市",
+    "nameEn": "George Town",
+    "slug": "george-town",
+    "country": "my",
+    "city": "penang",
+    "currency": "MYR"
+  },
+  "BKI": {
+    "code": "BKI",
+    "nameZh": "亞庇國際機場",
+    "nameEn": "Kota Kinabalu Airport",
+    "slug": "kota-kinabalu-airport",
+    "country": "my",
+    "city": "kota-kinabalu",
+    "currency": "MYR"
+  },
+  "KK_CITY": {
+    "code": "KK_CITY",
+    "nameZh": "亞庇市區／加雅街",
+    "nameEn": "KK City Centre",
+    "slug": "kk-city-centre",
+    "country": "my",
+    "city": "kota-kinabalu",
+    "currency": "MYR"
+  },
+  "LGK": {
+    "code": "LGK",
+    "nameZh": "蘭卡威國際機場",
+    "nameEn": "Langkawi Airport",
+    "slug": "langkawi-airport",
+    "country": "my",
+    "city": "langkawi",
+    "currency": "MYR"
+  },
+  "CENANG": {
+    "code": "CENANG",
+    "nameZh": "珍南海灘",
+    "nameEn": "Pantai Cenang",
+    "slug": "pantai-cenang",
+    "country": "my",
+    "city": "langkawi",
+    "currency": "MYR"
   }
 }

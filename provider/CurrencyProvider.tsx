@@ -9,6 +9,7 @@ export const CURRENCIES: { id: DisplayCurrency; label: string; name: string }[] 
     { id: 'TWD', label: 'NT$', name: '新台幣' },
     { id: 'THB', label: '฿', name: '泰銖' },
     { id: 'KRW', label: '₩', name: '韓元' },
+    { id: 'VND', label: '₫', name: '越南盾' },
 ];
 
 interface CurrencyContextValue {

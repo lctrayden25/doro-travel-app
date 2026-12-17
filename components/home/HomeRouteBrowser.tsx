@@ -15,6 +15,9 @@ interface Props {
 }
 
 const CITY_LABELS: Record<string, string> = {
+    hongkong: '香港',
+
+    // 日本
     tokyo: '東京',
     osaka: '關西',
     kansai: '關西',
@@ -24,22 +27,39 @@ const CITY_LABELS: Record<string, string> = {
     hokkaido: '北海道',
     fukuoka: '福岡',
     okinawa: '沖繩',
-    // seoul: '首爾',
 
+
+    // 台灣
     taipei: '台北',
     taichung: '台中',
     kaohsiung: '高雄',
 
+    // 泰國
     bangkok: '曼谷',
     phuket: '普吉',
     "chiang-mai": '清邁',
+
+    // 越南
+    "ho-chi-minh": '胡志明',
+    hanoi: '河內',
+    "da-nang": '峴港',
+    "phu-quoc": '富國島',
+
+    // 馬來西亞
+    "kuala-lumpur": '吉隆坡',
+    "penang": '檳城',
+    "kota-kinabalu": '亞庇',
+    "langkawi": '蘭卡威',
 };
 
 const COUNTRY_NAMES: Record<string, string> = {
+    hk: '香港',
     jp: '日本',
     kr: '韓國',
     tw: '台灣',
     th: '泰國',
+    vn: '越南',
+    my: '馬來西亞',
 };
 
 export default function HomeRouteBrowser({ items, rates }: Props) {

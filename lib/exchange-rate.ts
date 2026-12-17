@@ -1,6 +1,6 @@
 import { cacheLife } from 'next/cache';
 
-export type SupportedCurrency = 'JPY' | 'HKD' | 'TWD';
+export type SupportedCurrency = 'JPY' | 'HKD' | 'TWD' | 'THB' | 'KRW' | 'VND';
 export const baseCurrency = 'HKD' as const;
 
 export interface ExchangeRates {
@@ -9,6 +9,7 @@ export interface ExchangeRates {
     TWD: number;
     THB: number;
     KRW: number;
+    VND: number;
     updatedAt: string;
 }
 
@@ -20,6 +21,7 @@ const FALLBACK_RATES: ExchangeRates = {
     TWD: 0.215 / 0.052,
     THB: 0.215 / 0.052,
     KRW: 0.215 / 0.052,
+    VND: 0.215 / 0.052,
     updatedAt: '預設參考匯率',
 };
 
@@ -53,6 +55,7 @@ export async function getExchangeRates(): Promise<ExchangeRates> {
             TWD: Number(data.rates.TWD),
             THB: Number(data.rates.THB),
             KRW: Number(data.rates.KRW),
+            VND: Number(data.rates.VND),
             updatedAt: dateStr,
         };
     } catch (error) {

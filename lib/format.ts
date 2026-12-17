@@ -1,11 +1,12 @@
-export type DisplayCurrency = 'JPY' | 'HKD' | 'TWD' | 'THB' | 'KRW';
+export type DisplayCurrency = 'JPY' | 'HKD' | 'TWD' | 'THB' | 'KRW' | 'VND';
 
 const CURRENCY_PREFIX: Record<DisplayCurrency, string> = {
+    HKD: 'HKD',
     JPY: '¥',
-    HKD: 'HK$',
     TWD: 'NT$',
     THB: '฿',
     KRW: '₩',
+    VND: '₫',
 };
 
 function groupDigits(value: number): string {

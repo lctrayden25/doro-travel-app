@@ -1,5 +1,6 @@
 'use client';
 
+import { Minus, Plus } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { calculateRoutes } from '@/lib/calculator-engine';
 import type { ExchangeRates } from '@/lib/exchange-rate';
@@ -124,7 +125,7 @@ function Stepper({
                     disabled={value <= min}
                     className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-base text-accent disabled:text-muted/40"
                 >
-                    −
+                    <Minus size={14} aria-hidden />
                 </button>
                 <span className="w-6 text-center text-[15px] font-semibold tabular-nums">{value}</span>
                 <button
@@ -134,7 +135,7 @@ function Stepper({
                     disabled={value >= max}
                     className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-base text-accent disabled:text-muted/40"
                 >
-                    +
+                    <Plus size={14} aria-hidden />
                 </button>
             </div>
         </div>

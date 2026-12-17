@@ -3,12 +3,12 @@
 import { createContext, useContext, useState } from 'react';
 import { DisplayCurrency } from '@/lib/format';
 
-export const CURRENCIES: { id: DisplayCurrency; label: string }[] = [
-    { id: 'HKD', label: 'HK$' },
-    { id: 'JPY', label: '¥' },
-    { id: 'TWD', label: 'NT$' },
-    { id: 'THB', label: '฿' },
-    { id: 'KRW', label: '₩' },
+export const CURRENCIES: { id: DisplayCurrency; label: string; name: string }[] = [
+    { id: 'HKD', label: 'HK$', name: '港幣' },
+    { id: 'JPY', label: '¥', name: '日圓' },
+    { id: 'TWD', label: 'NT$', name: '新台幣' },
+    { id: 'THB', label: '฿', name: '泰銖' },
+    { id: 'KRW', label: '₩', name: '韓元' },
 ];
 
 interface CurrencyContextValue {

@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import Image from 'next/image';
+import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
@@ -42,7 +43,7 @@ export default function RouteSeoPage({ params }: PageProps) {
     return (
         <main className="pb-16 pt-8">
             <Link href="/" className="inline-flex items-center gap-1 text-[13px] font-medium text-muted hover:text-accent">
-                <span aria-hidden>←</span>
+                <ArrowLeft size={14} aria-hidden />
                 全部路線
             </Link>
             <Suspense fallback={<p className="mt-8 text-[15px] text-muted">正在讀這條路線。</p>}>

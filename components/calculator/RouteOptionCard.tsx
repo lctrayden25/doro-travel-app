@@ -1,5 +1,6 @@
 'use client';
 
+import { Clock } from 'lucide-react';
 import ModeIcon from '@/components/calculator/ModeIcon';
 import { fareProvenanceLabel } from '@/lib/fare-provenance';
 import { formatDuration, formatFare, type DisplayCurrency } from '@/lib/format';
@@ -52,7 +53,7 @@ export default function RouteOptionCard({ route, currency, fxRate }: Props) {
                     </div>
                     <div className="shrink-0 sm:text-right">
                         <div className="inline-flex items-center gap-1 text-[13px] tabular-nums text-muted">
-                            <ClockMark />
+                            <Clock size={13} aria-hidden />
                             {formatDuration(route.totalMins)}
                         </div>
                         <div className="text-[22px] font-semibold tabular-nums leading-tight text-accent">
@@ -99,14 +100,5 @@ export default function RouteOptionCard({ route, currency, fxRate }: Props) {
                 {route.is_charter ? '查詢專車' : '查詢車票'}
             </a>
         </article>
-    );
-}
-
-function ClockMark() {
-    return (
-        <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden>
-            <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="1.8" />
-            <path d="M12 8v4.5l3 2" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-        </svg>
     );
 }

@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { Clock } from 'lucide-react';
 import Link from 'next/link';
 import type { RoutePreviewItem } from '@/components/home/route-preview';
 import type { NodeMeta } from '@/lib/data-loader';
@@ -44,7 +45,7 @@ export default function AirportRouteGroup({ origin, destinations, currency, rate
                                 </span>
                                 <span className="mt-1 flex items-center gap-3 text-[12px] text-muted">
                                     <span className="inline-flex items-center gap-1">
-                                        <ClockMark />
+                                        <Clock size={12} aria-hidden />
                                         {formatDuration(destItem.fastestMins)}
                                     </span>
                                     <span>{destItem.modesCount} 種方式</span>
@@ -61,14 +62,5 @@ export default function AirportRouteGroup({ origin, destinations, currency, rate
                 ))}
             </ul>
         </section>
-    );
-}
-
-function ClockMark() {
-    return (
-        <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden>
-            <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="1.8" />
-            <path d="M12 8v4.5l3 2" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-        </svg>
     );
 }

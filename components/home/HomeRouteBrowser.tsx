@@ -25,12 +25,12 @@ const CITY_LABELS: Record<string, string> = {
     kyoto: '京都',
     kobe: '神戶',
     sapporo: '北海道',
-    hokkaido: '北海道',
     fukuoka: '福岡',
     okinawa: '沖繩',
     nagoya: '名古屋',
     hiroshima: '廣島',
     sendai: '仙台',
+    takamatsu: '高松',
 
 
     // 台灣
@@ -138,31 +138,31 @@ export default function HomeRouteBrowser({ items, rates }: Props) {
             )}
 
             <TabTransition transitionKey={`${activeCountry ?? ''}/${activeCity}`}>
-            <div className={countries.length > 1 || showCityFilter ? 'mt-8' : undefined}>
-                {countryGroups.map((country) => (
-                    <section key={country.country} className="mt-12 first:mt-0">
-                        <h2 className="text-[1.35rem] font-semibold">{countryName(country.country)}</h2>
-                        {country.cities.map((city) => (
-                            <div key={city.city}>
-                                {country.cities.length > 1 && (
-                                    <h3 className="mt-8 text-[13px] text-muted">
-                                        {CITY_LABELS[city.city] || city.city}
-                                    </h3>
-                                )}
-                                {city.origins.map((originGroup) => (
-                                    <AirportRouteGroup
-                                        key={originGroup.origin.code}
-                                        origin={originGroup.origin}
-                                        destinations={originGroup.destinations}
-                                        currency={currency}
-                                        rate={rate}
-                                    />
-                                ))}
-                            </div>
-                        ))}
-                    </section>
-                ))}
-            </div>
+                <div className={countries.length > 1 || showCityFilter ? 'mt-8' : undefined}>
+                    {countryGroups.map((country) => (
+                        <section key={country.country} className="mt-12 first:mt-0">
+                            <h2 className="text-[1.35rem] font-semibold">{countryName(country.country)}</h2>
+                            {country.cities.map((city) => (
+                                <div key={city.city}>
+                                    {country.cities.length > 1 && (
+                                        <h3 className="mt-8 text-[13px] text-muted">
+                                            {CITY_LABELS[city.city] || city.city}
+                                        </h3>
+                                    )}
+                                    {city.origins.map((originGroup) => (
+                                        <AirportRouteGroup
+                                            key={originGroup.origin.code}
+                                            origin={originGroup.origin}
+                                            destinations={originGroup.destinations}
+                                            currency={currency}
+                                            rate={rate}
+                                        />
+                                    ))}
+                                </div>
+                            ))}
+                        </section>
+                    ))}
+                </div>
             </TabTransition>
         </div>
     );

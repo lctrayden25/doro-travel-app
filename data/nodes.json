@@ -278,6 +278,33 @@
     "city": "hiroshima",
     "currency": "JPY"
   },
+  "TAK": {
+    "code": "TAK",
+    "nameZh": "高松機場",
+    "nameEn": "Takamatsu Airport",
+    "slug": "takamatsu-airport",
+    "country": "jp",
+    "city": "takamatsu",
+    "currency": "JPY"
+  },
+  "KAWARAMACHI": {
+    "code": "KAWARAMACHI",
+    "nameZh": "瓦町",
+    "nameEn": "Kawaramachi",
+    "slug": "kawaramachi",
+    "country": "jp",
+    "city": "takamatsu",
+    "currency": "JPY"
+  },
+  "TAKAMATSU_STN": {
+    "code": "TAKAMATSU_STN",
+    "nameZh": "高松車站／高松築港",
+    "nameEn": "Takamatsu Station",
+    "slug": "takamatsu-station",
+    "country": "jp",
+    "city": "takamatsu",
+    "currency": "JPY"
+  },
   "TPE": {
     "code": "TPE",
     "nameZh": "桃園機場",

@@ -179,23 +179,59 @@
     "city": "okinawa",
     "currency": "JPY"
   },
-  "TPE": {
-    "code": "TPE",
-    "nameZh": "桃園機場",
-    "nameEn": "Taoyuan Airport",
-    "slug": "taoyuan-airport",
-    "country": "tw",
-    "city": "taipei",
-    "currency": "TWD"
+  "NGO": {
+    "code": "NGO",
+    "nameZh": "中部國際機場",
+    "nameEn": "Chubu Centrair Airport",
+    "slug": "chubu-centrair-airport",
+    "country": "jp",
+    "city": "nagoya",
+    "currency": "JPY"
   },
-  "TAIPEI_STN": {
-    "code": "TAIPEI_STN",
-    "nameZh": "台北車站",
-    "nameEn": "Taipei Main Station",
-    "slug": "taipei-main-station",
-    "country": "tw",
-    "city": "taipei",
-    "currency": "TWD"
+  "NAGOYA_STN": {
+    "code": "NAGOYA_STN",
+    "nameZh": "名古屋車站",
+    "nameEn": "Nagoya Station",
+    "slug": "nagoya-station",
+    "country": "jp",
+    "city": "nagoya",
+    "currency": "JPY"
+  },
+  "SAKAE": {
+    "code": "SAKAE",
+    "nameZh": "榮商圈",
+    "nameEn": "Sakae",
+    "slug": "sakae",
+    "country": "jp",
+    "city": "nagoya",
+    "currency": "JPY"
+  },
+  "HIJ": {
+    "code": "HIJ",
+    "nameZh": "廣島機場",
+    "nameEn": "Hiroshima Airport",
+    "slug": "hiroshima-airport",
+    "country": "jp",
+    "city": "hiroshima",
+    "currency": "JPY"
+  },
+  "HIROSHIMA_STN": {
+    "code": "HIROSHIMA_STN",
+    "nameZh": "廣島車站",
+    "nameEn": "Hiroshima Station",
+    "slug": "hiroshima-station",
+    "country": "jp",
+    "city": "hiroshima",
+    "currency": "JPY"
+  },
+  "HIROSHIMA_BC": {
+    "code": "HIROSHIMA_BC",
+    "nameZh": "廣島巴士中心／紙屋町",
+    "nameEn": "Hiroshima Bus Center",
+    "slug": "hiroshima-bus-center",
+    "country": "jp",
+    "city": "hiroshima",
+    "currency": "JPY"
   },
   "XIMEN": {
     "code": "XIMEN",

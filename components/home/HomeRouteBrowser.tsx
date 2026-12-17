@@ -27,6 +27,9 @@ const CITY_LABELS: Record<string, string> = {
     hokkaido: '北海道',
     fukuoka: '福岡',
     okinawa: '沖繩',
+    nagoya: '名古屋',
+    hiroshima: '廣島',
+    sendai: '仙台',
 
 
     // 台灣

@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { NodeMeta } from '@/lib/data-loader';
 import type { ExchangeRates } from '@/lib/exchange-rate';
-import { useCurrency } from '@/components/nav/CurrencyProvider';
+import { useCurrency } from '@/provider/CurrencyProvider';
 import AirportRouteGroup from './AirportRouteGroup';
 import { RoutePreviewItem } from './route-preview';
 
@@ -217,11 +217,10 @@ function FilterRow({
                             type="button"
                             aria-pressed={selected}
                             onClick={() => onChange(option.id)}
-                            className={`min-h-9 rounded-full px-4 text-[14px] font-medium ${
-                                selected
+                            className={`min-h-9 rounded-full px-4 text-[14px] font-medium ${selected
                                     ? 'bg-accent text-white'
                                     : 'bg-card text-foreground shadow-[0_1px_4px_rgba(0,0,0,0.06)] hover:bg-[#fff7f2]'
-                            }`}
+                                }`}
                         >
                             {option.label}
                         </button>

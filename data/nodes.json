@@ -259,5 +259,41 @@
     "country": "tw",
     "city": "kaohsiung",
     "currency": "TWD"
+  },
+  "ICN": {
+    "code": "ICN",
+    "nameZh": "仁川機場",
+    "nameEn": "Incheon Airport",
+    "slug": "incheon-airport",
+    "country": "kr",
+    "city": "seoul",
+    "currency": "KRW"
+  },
+  "HONGDAE": {
+    "code": "HONGDAE",
+    "nameZh": "弘大入口",
+    "nameEn": "Hongdae",
+    "slug": "hongdae",
+    "country": "kr",
+    "city": "seoul",
+    "currency": "KRW"
+  },
+  "MYEONGDONG": {
+    "code": "MYEONGDONG",
+    "nameZh": "明洞",
+    "nameEn": "Myeongdong",
+    "slug": "myeongdong",
+    "country": "kr",
+    "city": "seoul",
+    "currency": "KRW"
+  },
+  "SEOUL_STN": {
+    "code": "SEOUL_STN",
+    "nameZh": "首爾車站",
+    "nameEn": "Seoul Station",
+    "slug": "seoul-station",
+    "country": "kr",
+    "city": "seoul",
+    "currency": "KRW"
   }
 }

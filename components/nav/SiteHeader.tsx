@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { CURRENCIES, useCurrency } from './CurrencyProvider';
+import { CURRENCIES, useCurrency } from '@/provider/CurrencyProvider';
 
 export default function SiteHeader() {
     const { currency, setCurrency } = useCurrency();

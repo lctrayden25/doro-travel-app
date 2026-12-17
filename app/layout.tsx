@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { CurrencyProvider } from '@/components/nav/CurrencyProvider';
+import { CurrencyProvider } from '@/provider/CurrencyProvider';
 import SiteHeader from '@/components/nav/SiteHeader';
 import './globals.css';
 

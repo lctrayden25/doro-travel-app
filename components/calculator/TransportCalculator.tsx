@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { calculateRoutes } from '@/lib/calculator-engine';
 import type { ExchangeRates } from '@/lib/exchange-rate';
-import { useCurrency } from '@/components/nav/CurrencyProvider';
+import { useCurrency } from '@/provider/CurrencyProvider';
 import { RouteItem } from '@/types/transport';
 import RouteOptionCard from './RouteOptionCard';
 
@@ -164,9 +164,8 @@ function Segmented<T extends string>({
                             type="button"
                             aria-pressed={selected}
                             onClick={() => onChange(option.id)}
-                            className={`min-h-8 rounded-full px-3 text-[13px] font-medium ${
-                                selected ? 'bg-accent text-white' : 'bg-card text-foreground hover:bg-[#fff7f2]'
-                            }`}
+                            className={`min-h-8 rounded-full px-3 text-[13px] font-medium ${selected ? 'bg-accent text-white' : 'bg-card text-foreground hover:bg-[#fff7f2]'
+                                }`}
                         >
                             {option.label}
                         </button>

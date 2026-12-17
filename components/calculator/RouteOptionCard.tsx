@@ -2,7 +2,7 @@
 
 import ModeIcon from '@/components/calculator/ModeIcon';
 import { fareProvenanceLabel } from '@/lib/fare-provenance';
-import { formatDuration, formatFare, formatYen, type DisplayCurrency } from '@/lib/format';
+import { formatDuration, formatFare, type DisplayCurrency } from '@/lib/format';
 import { BadgeType, EvaluatedRoute } from '@/types/transport';
 
 interface Props {
@@ -30,42 +30,37 @@ export default function RouteOptionCard({ route, currency, fxRate }: Props) {
             <div className="flex items-start gap-3">
                 <ModeIcon isCharter={route.is_charter} modeName={route.mode_name} />
                 <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
-                <div className="min-w-0">
-                    {marks.length > 0 && (
-                        <p className="mb-1 text-[13px]">
-                            {marks.map((mark, index) => (
-                                <span key={mark.id}>
-                                    {index > 0 && <span className="text-muted"> · </span>}
-                                    <span className={mark.tone === 'accent' ? 'text-accent' : 'text-muted'}>
-                                        {mark.text}
+                    <div className="min-w-0">
+                        {marks.length > 0 && (
+                            <p className="mb-1 text-[13px]">
+                                {marks.map((mark, index) => (
+                                    <span key={mark.id}>
+                                        {index > 0 && <span className="text-muted"> · </span>}
+                                        <span className={mark.tone === 'accent' ? 'text-accent' : 'text-muted'}>
+                                            {mark.text}
+                                        </span>
                                     </span>
-                                </span>
-                            ))}
-                        </p>
-                    )}
-                    <h3 className="text-[17px] font-medium leading-snug break-words">
-                        {route.mode_name}
-                        {route.is_charter && route.vehiclesNeeded > 1 && (
-                            <span className="font-normal text-muted"> · {route.vehiclesNeeded} 台</span>
+                                ))}
+                            </p>
                         )}
-                    </h3>
-                </div>
-                <div className="shrink-0 sm:text-right">
-                    <div className="text-[13px] tabular-nums text-muted">
-                        {formatDuration(route.totalMins)}
+                        <h3 className="text-[17px] font-medium leading-snug break-words">
+                            {route.mode_name}
+                            {route.is_charter && route.vehiclesNeeded > 1 && (
+                                <span className="font-normal text-muted"> · {route.vehiclesNeeded} 台</span>
+                            )}
+                        </h3>
                     </div>
-                    <div className="text-xl font-medium tabular-nums">
-                        {formatFare(route.totalFare, currency, fxRate)}
-                    </div>
-                    <div className="text-[13px] tabular-nums text-muted">
-                        每人 {formatFare(route.perPersonFare, currency, fxRate)}
-                    </div>
-                    {currency !== 'JPY' && (
+                    <div className="shrink-0 sm:text-right">
                         <div className="text-[13px] tabular-nums text-muted">
-                            {formatYen(route.totalFare)}
+                            {formatDuration(route.totalMins)}
                         </div>
-                    )}
-                </div>
+                        <div className="text-xl font-medium tabular-nums">
+                            {formatFare(route.totalFare, currency, fxRate)}
+                        </div>
+                        <div className="text-[13px] tabular-nums text-muted">
+                            每人 {formatFare(route.perPersonFare, currency, fxRate)}
+                        </div>
+                    </div>
                 </div>
             </div>
 

@@ -1,10 +1,12 @@
 import HomeRouteBrowser, { type RoutePreviewItem } from '@/components/home/HomeRouteBrowser';
 import { calculateRoutes } from '@/lib/calculator-engine';
 import { getAllRoutePairs } from '@/lib/data-loader';
+import { getExchangeRates } from '@/lib/exchange-rate';
 
 const BASELINE = { adults: 1, children: 0, luggage: 1 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const rates = await getExchangeRates();
   const items: RoutePreviewItem[] = [];
 
   for (const pair of getAllRoutePairs()) {
@@ -40,7 +42,7 @@ export default function HomePage() {
         <p className="mt-10 text-[15px] text-muted">還沒有路線。</p>
       ) : (
         <div className="mt-8">
-          <HomeRouteBrowser items={items} />
+          <HomeRouteBrowser items={items} rates={rates} />
         </div>
       )}
     </main>

@@ -1,14 +1,16 @@
 import Link from 'next/link';
 import { NodeMeta } from '@/lib/data-loader';
-import { formatDuration, formatYen } from '@/lib/format';
+import { formatDuration, formatFare, type DisplayCurrency } from '@/lib/format';
 import { RoutePreviewItem } from './route-preview';
 
 interface Props {
     origin: NodeMeta;
     destinations: RoutePreviewItem[];
+    currency: DisplayCurrency;
+    rate: number;
 }
 
-export default function AirportRouteGroup({ origin, destinations }: Props) {
+export default function AirportRouteGroup({ origin, destinations, currency, rate }: Props) {
     return (
         <section className="mt-8">
             <h3 className="text-[15px] font-medium">
@@ -39,7 +41,9 @@ export default function AirportRouteGroup({ origin, destinations }: Props) {
                             </span>
                             <span className="text-right text-[13px] leading-5 tabular-nums">
                                 <span className="block">{formatDuration(destItem.fastestMins)}</span>
-                                <span className="block text-muted">{formatYen(destItem.cheapestFare)}</span>
+                                <span className="block text-muted">
+                                    {formatFare(destItem.cheapestFare, currency, rate)}
+                                </span>
                             </span>
                         </Link>
                     </li>

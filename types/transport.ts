@@ -34,8 +34,8 @@ export type BadgeType =
 export interface EvaluatedRoute extends RouteItem {
     totalMins: number;          // 門到門真實總耗時（分鐘）
     luggagePenaltyMins: number; // 行李過多導致的額外轉乘拖延（分鐘）
-    totalFare: number;          // 總花費（JPY）
-    perPersonFare: number;      // 每人平均花費（JPY）
+    totalFare: number;          // 總花費
+    perPersonFare: number;      // 每人平均花費
     vehiclesNeeded: number;     // 需要車輛數（大眾運輸固定為 1，包車依人數/行李計算）
     luggageWarning: string | null; // 行李超額警告（例如低價巴士限 1 件行李）
     badges: BadgeType[];        // 動態生成的推薦標籤

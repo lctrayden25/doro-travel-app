@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { calculateRoutes } from '@/lib/calculator-engine';
-import { ExchangeRates } from '@/lib/exchange-rate';
+import type { ExchangeRates } from '@/lib/exchange-rate';
 import { DisplayCurrency } from '@/lib/format';
 import { RouteItem } from '@/types/transport';
 import RouteOptionCard from './RouteOptionCard';
@@ -13,8 +13,8 @@ interface Props {
 }
 
 const CURRENCIES: { id: DisplayCurrency; label: string }[] = [
-    { id: 'JPY', label: '¥' },
     { id: 'HKD', label: 'HK$' },
+    { id: 'JPY', label: '¥' },
     { id: 'TWD', label: 'NT$' },
 ];
 
@@ -28,7 +28,7 @@ export default function TransportCalculator({ routes, rates }: Props) {
     const [adults, setAdults] = useState(2);
     const [children, setChildren] = useState(0);
     const [luggage, setLuggage] = useState(2);
-    const [currency, setCurrency] = useState<DisplayCurrency>('JPY');
+    const [currency, setCurrency] = useState<DisplayCurrency>('HKD');
     const [sortBy, setSortBy] = useState<(typeof SORTS)[number]['id']>('recommended');
 
     const results = useMemo(
@@ -81,11 +81,11 @@ export default function TransportCalculator({ routes, rates }: Props) {
                     onChange={setSortBy}
                 />
             </div>
-            {currency !== 'JPY' && (
+            {currency !== 'HKD' && (
                 <p className="mt-2 text-[13px] text-muted">
                     {rates.updatedAt === '預設參考匯率'
-                        ? `暫時使用參考匯率，1 日圓約 ${formatRate(rates[currency])}。`
-                        : `1 日圓約 ${formatRate(rates[currency])}，匯率 ${rates.updatedAt}。`}
+                        ? `暫時使用參考匯率，1 港幣約 ${formatRate(rates[currency])}。`
+                        : `1 港幣約 ${formatRate(rates[currency])}，匯率 ${rates.updatedAt}。`}
                 </p>
             )}
 

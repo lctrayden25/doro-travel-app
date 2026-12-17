@@ -12,10 +12,6 @@ function groupDigits(value: number): string {
         .replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }
 
-export function formatYen(jpy: number): string {
-    return `¥${groupDigits(jpy)}`;
-}
-
 export function formatDuration(mins: number): string {
     const hours = Math.floor(mins / 60);
     const minutes = mins % 60;
@@ -25,10 +21,9 @@ export function formatDuration(mins: number): string {
 }
 
 export function formatFare(
-    jpy: number,
+    amount: number,
     currency: DisplayCurrency,
     fxRate: number
 ): string {
-    if (currency === 'JPY') return formatYen(jpy);
-    return `${CURRENCY_PREFIX[currency]}${groupDigits(jpy * fxRate)}`;
+    return `${CURRENCY_PREFIX[currency]}${groupDigits(amount * fxRate)}`;
 }

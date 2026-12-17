@@ -5,9 +5,9 @@ import { Suspense } from 'react';
 import TransportCalculator from '@/components/calculator/TransportCalculator';
 import RouteSchematic from '@/components/route/RouteSchematic';
 import { calculateRoutes } from '@/lib/calculator-engine';
-import { getJpyExchangeRates } from '@/lib/exchange-rate';
+import { getExchangeRates } from '@/lib/exchange-rate';
 import { getAllRoutePairs, getRoutePairByParams } from '@/lib/data-loader';
-import { formatYen } from '@/lib/format';
+import { formatFare } from '@/lib/format';
 
 interface PageProps {
     params: Promise<{
@@ -57,7 +57,7 @@ async function RouteBody({ params }: PageProps) {
         notFound();
     }
 
-    const rates = await getJpyExchangeRates();
+    const rates = await getExchangeRates();
     const singleAdultResults = calculateRoutes(pair.routes, {
         adults: 1,
         children: 0,
@@ -86,7 +86,7 @@ async function RouteBody({ params }: PageProps) {
                 name: `從${pair.origin.nameZh}到${pair.dest.nameZh}最便宜的交通方式是什麼？`,
                 acceptedAnswer: {
                     '@type': 'Answer',
-                    text: `單人最省的是${cheapest.mode_name}，成人單程 ${formatYen(cheapest.adult_fare)}。`,
+                    text: `單人最省的是${cheapest.mode_name}，成人單程 ${formatFare(cheapest.adult_fare, 'HKD', rates.HKD)}。`,
                 },
             },
         ],

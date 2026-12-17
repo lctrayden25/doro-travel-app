@@ -1,6 +1,7 @@
 import { cacheLife } from 'next/cache';
 
 export type SupportedCurrency = 'JPY' | 'HKD' | 'TWD';
+export const baseCurrency = 'HKD' as const;
 
 export interface ExchangeRates {
     JPY: number;
@@ -10,22 +11,23 @@ export interface ExchangeRates {
 }
 
 // 安全預設值（當外部 API 異常時自動降級使用，防止 Build 失敗）
+// 以 1 港幣計：約 19.23 日圓、4.13 新台幣
 const FALLBACK_RATES: ExchangeRates = {
-    JPY: 1,
-    HKD: 0.052,
-    TWD: 0.215,
+    HKD: 1,
+    JPY: 1 / 0.052,
+    TWD: 0.215 / 0.052,
     updatedAt: '預設參考匯率',
 };
 
 /**
- * 在 Server Component 抓取最新 JPY 兌 HKD、TWD 匯率，結果快取一天。
+ * 在 Server Component 抓取以港幣為基準的匯率，結果快取一天。
  */
-export async function getJpyExchangeRates(): Promise<ExchangeRates> {
+export async function getExchangeRates(): Promise<ExchangeRates> {
     'use cache';
     cacheLife('days');
 
     try {
-        const res = await fetch('https://open.er-api.com/v6/latest/JPY');
+        const res = await fetch(`https://open.er-api.com/v6/latest/${baseCurrency}`);
 
         if (!res.ok) {
             throw new Error(`匯率 API 請求失敗: ${res.status}`);
@@ -33,18 +35,17 @@ export async function getJpyExchangeRates(): Promise<ExchangeRates> {
 
         const data = await res.json();
 
-        if (data?.result !== 'success' || !data?.rates?.HKD || !data?.rates?.TWD) {
+        if (data?.result !== 'success' || !data?.rates?.JPY || !data?.rates?.TWD) {
             throw new Error('匯率 API 回傳格式異常');
         }
 
-        // 格式化更新日期（例如 2026-12-15）
         const dateStr = data.time_last_update_utc
             ? new Date(data.time_last_update_utc).toISOString().split('T')[0]
             : new Date().toISOString().split('T')[0];
 
         return {
-            JPY: 1,
-            HKD: Number(data.rates.HKD),
+            HKD: 1,
+            JPY: Number(data.rates.JPY),
             TWD: Number(data.rates.TWD),
             updatedAt: dateStr,
         };

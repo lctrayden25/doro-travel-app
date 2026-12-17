@@ -7,6 +7,8 @@ export const CURRENCIES: { id: DisplayCurrency; label: string }[] = [
     { id: 'HKD', label: 'HK$' },
     { id: 'JPY', label: '¥' },
     { id: 'TWD', label: 'NT$' },
+    { id: 'THB', label: '฿' },
+    { id: 'KRW', label: '₩' },
 ];
 
 interface CurrencyContextValue {

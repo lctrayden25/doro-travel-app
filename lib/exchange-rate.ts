@@ -7,6 +7,8 @@ export interface ExchangeRates {
     JPY: number;
     HKD: number;
     TWD: number;
+    THB: number;
+    KRW: number;
     updatedAt: string;
 }
 
@@ -16,6 +18,8 @@ const FALLBACK_RATES: ExchangeRates = {
     HKD: 1,
     JPY: 1 / 0.052,
     TWD: 0.215 / 0.052,
+    THB: 0.215 / 0.052,
+    KRW: 0.215 / 0.052,
     updatedAt: '預設參考匯率',
 };
 
@@ -47,6 +51,8 @@ export async function getExchangeRates(): Promise<ExchangeRates> {
             HKD: 1,
             JPY: Number(data.rates.JPY),
             TWD: Number(data.rates.TWD),
+            THB: Number(data.rates.THB),
+            KRW: Number(data.rates.KRW),
             updatedAt: dateStr,
         };
     } catch (error) {

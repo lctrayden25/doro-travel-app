@@ -29,6 +29,10 @@ const CITY_LABELS: Record<string, string> = {
     taipei: '台北',
     taichung: '台中',
     kaohsiung: '高雄',
+
+    bangkok: '曼谷',
+    phuket: '普吉',
+    "chiang-mai": '清邁',
 };
 
 const COUNTRY_NAMES: Record<string, string> = {
@@ -218,8 +222,8 @@ function FilterRow({
                             aria-pressed={selected}
                             onClick={() => onChange(option.id)}
                             className={`min-h-9 rounded-full px-4 text-[14px] font-medium ${selected
-                                    ? 'bg-accent text-white'
-                                    : 'bg-card text-foreground shadow-[0_1px_4px_rgba(0,0,0,0.06)] hover:bg-[#fff7f2]'
+                                ? 'bg-accent text-white'
+                                : 'bg-card text-foreground shadow-[0_1px_4px_rgba(0,0,0,0.06)] hover:bg-[#fff7f2]'
                                 }`}
                         >
                             {option.label}

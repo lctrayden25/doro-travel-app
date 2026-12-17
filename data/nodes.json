@@ -295,5 +295,77 @@
     "country": "kr",
     "city": "seoul",
     "currency": "KRW"
+  },
+  "BKK": {
+    "code": "BKK",
+    "nameZh": "素萬那普機場",
+    "nameEn": "Suvarnabhumi Airport",
+    "slug": "suvarnabhumi-airport",
+    "country": "th",
+    "city": "bangkok",
+    "currency": "THB"
+  },
+  "DMK": {
+    "code": "DMK",
+    "nameZh": "廊曼國際機場",
+    "nameEn": "Don Mueang Airport",
+    "slug": "don-mueang-airport",
+    "country": "th",
+    "city": "bangkok",
+    "currency": "THB"
+  },
+  "SIAM": {
+    "code": "SIAM",
+    "nameZh": "暹羅商圈",
+    "nameEn": "Siam",
+    "slug": "siam",
+    "country": "th",
+    "city": "bangkok",
+    "currency": "THB"
+  },
+  "ASOK": {
+    "code": "ASOK",
+    "nameZh": "阿索克／素坤逸",
+    "nameEn": "Asok Sukhumvit",
+    "slug": "asok",
+    "country": "th",
+    "city": "bangkok",
+    "currency": "THB"
+  },
+  "HKT": {
+    "code": "HKT",
+    "nameZh": "普吉國際機場",
+    "nameEn": "Phuket Airport",
+    "slug": "phuket-airport",
+    "country": "th",
+    "city": "phuket",
+    "currency": "THB"
+  },
+  "PATONG": {
+    "code": "PATONG",
+    "nameZh": "芭東海灘",
+    "nameEn": "Patong Beach",
+    "slug": "patong-beach",
+    "country": "th",
+    "city": "phuket",
+    "currency": "THB"
+  },
+  "CNX": {
+    "code": "CNX",
+    "nameZh": "清邁國際機場",
+    "nameEn": "Chiang Mai Airport",
+    "slug": "chiang-mai-airport",
+    "country": "th",
+    "city": "chiang-mai",
+    "currency": "THB"
+  },
+  "CM_OLD": {
+    "code": "CM_OLD",
+    "nameZh": "清邁古城區",
+    "nameEn": "Chiang Mai Old City",
+    "slug": "chiang-mai-old-city",
+    "country": "th",
+    "city": "chiang-mai",
+    "currency": "THB"
   }
 }

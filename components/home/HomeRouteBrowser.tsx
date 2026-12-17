@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { NodeMeta } from '@/lib/data-loader';
 import type { ExchangeRates } from '@/lib/exchange-rate';
-import { type DisplayCurrency } from '@/lib/format';
+import { useCurrency } from '@/components/nav/CurrencyProvider';
 import AirportRouteGroup from './AirportRouteGroup';
 import { RoutePreviewItem } from './route-preview';
 
@@ -13,12 +13,6 @@ interface Props {
     items: RoutePreviewItem[];
     rates: ExchangeRates;
 }
-
-const CURRENCIES: { id: DisplayCurrency; label: string }[] = [
-    { id: 'HKD', label: 'HK$' },
-    { id: 'JPY', label: '¥' },
-    { id: 'TWD', label: 'NT$' },
-];
 
 const CITY_LABELS: Record<string, string> = {
     tokyo: '東京',
@@ -52,7 +46,7 @@ export default function HomeRouteBrowser({ items, rates }: Props) {
 
     const [selectedCountry, setSelectedCountry] = useState<string | null>(null);
     const [selectedCity, setSelectedCity] = useState<string>('ALL');
-    const [currency, setCurrency] = useState<DisplayCurrency>('HKD');
+    const { currency } = useCurrency();
     const rate = rates[currency];
 
     const activeCountry =
@@ -80,13 +74,6 @@ export default function HomeRouteBrowser({ items, rates }: Props) {
 
     return (
         <div>
-            <FilterRow
-                label="幣別"
-                value={currency}
-                options={CURRENCIES}
-                onChange={(next) => setCurrency(next as DisplayCurrency)}
-            />
-
             {countries.length > 1 && (
                 <FilterRow
                     label="地區"
@@ -99,7 +86,6 @@ export default function HomeRouteBrowser({ items, rates }: Props) {
                         setSelectedCountry(next);
                         setSelectedCity('ALL');
                     }}
-                    className="mt-3"
                 />
             )}
 
@@ -115,11 +101,11 @@ export default function HomeRouteBrowser({ items, rates }: Props) {
                         })),
                     ]}
                     onChange={setSelectedCity}
-                    className="mt-3"
+                    className={countries.length > 1 ? 'mt-3' : undefined}
                 />
             )}
 
-            <div className="mt-8">
+            <div className={countries.length > 1 || showCityFilter ? 'mt-8' : undefined}>
                 {countryGroups.map((country) => (
                     <section key={country.country} className="mt-12 first:mt-0">
                         <h2 className="text-[1.25rem] font-medium">{countryName(country.country)}</h2>

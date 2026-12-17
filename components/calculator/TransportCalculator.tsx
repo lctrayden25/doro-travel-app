@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { calculateRoutes } from '@/lib/calculator-engine';
 import type { ExchangeRates } from '@/lib/exchange-rate';
-import { DisplayCurrency } from '@/lib/format';
+import { useCurrency } from '@/components/nav/CurrencyProvider';
 import { RouteItem } from '@/types/transport';
 import RouteOptionCard from './RouteOptionCard';
 
@@ -11,12 +11,6 @@ interface Props {
     routes: RouteItem[];
     rates: ExchangeRates;
 }
-
-const CURRENCIES: { id: DisplayCurrency; label: string }[] = [
-    { id: 'HKD', label: 'HK$' },
-    { id: 'JPY', label: '¥' },
-    { id: 'TWD', label: 'NT$' },
-];
 
 const SORTS = [
     { id: 'recommended', label: '推薦' },
@@ -28,7 +22,7 @@ export default function TransportCalculator({ routes, rates }: Props) {
     const [adults, setAdults] = useState(2);
     const [children, setChildren] = useState(0);
     const [luggage, setLuggage] = useState(2);
-    const [currency, setCurrency] = useState<DisplayCurrency>('HKD');
+    const { currency } = useCurrency();
     const [sortBy, setSortBy] = useState<(typeof SORTS)[number]['id']>('recommended');
 
     const results = useMemo(
@@ -67,13 +61,7 @@ export default function TransportCalculator({ routes, rates }: Props) {
                 />
             </div>
 
-            <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <Segmented
-                    label="幣別"
-                    value={currency}
-                    options={CURRENCIES}
-                    onChange={setCurrency}
-                />
+            <div className="mt-4">
                 <Segmented
                     label="排序"
                     value={sortBy}

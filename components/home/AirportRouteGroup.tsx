@@ -3,13 +3,13 @@ import { Clock } from 'lucide-react';
 import Link from 'next/link';
 import type { RoutePreviewItem } from '@/components/home/route-preview';
 import type { NodeMeta } from '@/lib/data-loader';
-import { formatDuration, formatFare, type DisplayCurrency } from '@/lib/format';
+import { formatDuration, formatFare, type SupportedCurrency } from '@/lib/format';
 import { CONTENT_IMAGE_SIZES, placeImage } from '@/lib/place-image';
 
 interface Props {
     origin: NodeMeta;
     destinations: RoutePreviewItem[];
-    currency: DisplayCurrency;
+    currency: SupportedCurrency;
     rate: number;
 }
 

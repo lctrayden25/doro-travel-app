@@ -3,12 +3,12 @@
 import { Clock } from 'lucide-react';
 import ModeIcon from '@/components/calculator/ModeIcon';
 import { fareProvenanceLabel } from '@/lib/fare-provenance';
-import { formatDuration, formatFare, type DisplayCurrency } from '@/lib/format';
+import { formatDuration, formatFare, type SupportedCurrency } from '@/lib/format';
 import { BadgeType, EvaluatedRoute } from '@/types/transport';
 
 interface Props {
     route: EvaluatedRoute;
-    currency: DisplayCurrency;
+    currency: SupportedCurrency;
     fxRate: number;
 }
 
@@ -33,11 +33,10 @@ export default function RouteOptionCard({ route, currency, fxRate }: Props) {
                                 {marks.map((mark) => (
                                     <span
                                         key={mark.id}
-                                        className={`rounded-full px-2 py-0.5 text-[12px] font-medium ${
-                                            mark.tone === 'accent'
-                                                ? 'bg-[#fff1e8] text-accent'
-                                                : 'bg-[#f5f5f5] text-muted'
-                                        }`}
+                                        className={`rounded-full px-2 py-0.5 text-[12px] font-medium ${mark.tone === 'accent'
+                                            ? 'bg-[#fff1e8] text-accent'
+                                            : 'bg-[#f5f5f5] text-muted'
+                                            }`}
                                     >
                                         {mark.text}
                                     </span>

@@ -1,6 +1,5 @@
 import { cacheLife } from 'next/cache';
 
-export type SupportedCurrency = 'JPY' | 'HKD' | 'TWD' | 'THB' | 'KRW' | 'VND';
 export const baseCurrency = 'HKD' as const;
 
 export interface ExchangeRates {
@@ -10,18 +9,20 @@ export interface ExchangeRates {
     THB: number;
     KRW: number;
     VND: number;
+    MYR: number;
     updatedAt: string;
 }
 
 // 安全預設值（當外部 API 異常時自動降級使用，防止 Build 失敗）
-// 以 1 港幣計：約 19.23 日圓、4.13 新台幣
+// 除數是 1 單位外幣值多少港幣，結果為 1 港幣可換的數量
 const FALLBACK_RATES: ExchangeRates = {
     HKD: 1,
-    JPY: 1 / 0.052,
-    TWD: 0.215 / 0.052,
-    THB: 0.215 / 0.052,
-    KRW: 0.215 / 0.052,
-    VND: 0.215 / 0.052,
+    JPY: 1 / 0.0483,
+    TWD: 1 / 0.2366,
+    THB: 1 / 0.2305,
+    KRW: 1 / 0.00579,
+    VND: 1 / 0.000301,
+    MYR: 1 / 1.874,
     updatedAt: '預設參考匯率',
 };
 
@@ -56,6 +57,7 @@ export async function getExchangeRates(): Promise<ExchangeRates> {
             THB: Number(data.rates.THB),
             KRW: Number(data.rates.KRW),
             VND: Number(data.rates.VND),
+            MYR: Number(data.rates.MYR),
             updatedAt: dateStr,
         };
     } catch (error) {

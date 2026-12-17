@@ -1,12 +1,13 @@
-export type DisplayCurrency = 'JPY' | 'HKD' | 'TWD' | 'THB' | 'KRW' | 'VND';
+export type SupportedCurrency = 'JPY' | 'HKD' | 'TWD' | 'THB' | 'KRW' | 'VND' | 'MYR';
 
-const CURRENCY_PREFIX: Record<DisplayCurrency, string> = {
+const CURRENCY_PREFIX: Record<SupportedCurrency, string> = {
     HKD: 'HKD',
     JPY: '¥',
     TWD: 'NT$',
     THB: '฿',
     KRW: '₩',
     VND: '₫',
+    MYR: 'RM',
 };
 
 function groupDigits(value: number): string {
@@ -25,7 +26,7 @@ export function formatDuration(mins: number): string {
 
 export function formatFare(
     amount: number,
-    currency: DisplayCurrency,
+    currency: SupportedCurrency,
     fxRate: number
 ): string {
     return `${CURRENCY_PREFIX[currency]}${groupDigits(amount * fxRate)}`;

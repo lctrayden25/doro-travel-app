@@ -1,9 +1,15 @@
 'use client';
 
-import { ChevronDown, Plane } from 'lucide-react';
+import { Plane } from 'lucide-react';
 import Link from 'next/link';
-import type { DisplayCurrency } from '@/lib/format';
+import Dropdown from '@/components/ui/Dropdown';
 import { CURRENCIES, useCurrency } from '@/provider/CurrencyProvider';
+
+const CURRENCY_OPTIONS = CURRENCIES.map((option) => ({
+    id: option.id,
+    label: option.name,
+    detail: option.id,
+}));
 
 export default function SiteHeader() {
     const { currency, setCurrency } = useCurrency();
@@ -17,30 +23,13 @@ export default function SiteHeader() {
                     </span>
                     Doro
                 </Link>
-                <div className="flex min-w-0 items-center gap-2 text-[13px]">
-                    <label htmlFor="currency" className="shrink-0 font-medium text-muted">
-                        幣別
-                    </label>
-                    <span className="relative min-w-0">
-                        <select
-                            id="currency"
-                            value={currency}
-                            onChange={(event) => setCurrency(event.target.value as DisplayCurrency)}
-                            className="h-8 max-w-full appearance-none rounded-full bg-[#f0f0f0] pr-8 pl-3 font-medium text-foreground"
-                        >
-                            {CURRENCIES.map((option) => (
-                                <option key={option.id} value={option.id}>
-                                    {option.name} {option.id}
-                                </option>
-                            ))}
-                        </select>
-                        <ChevronDown
-                            size={14}
-                            aria-hidden
-                            className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 text-muted"
-                        />
-                    </span>
-                </div>
+                <Dropdown
+                    label="$"
+                    value={currency}
+                    options={CURRENCY_OPTIONS}
+                    onChange={setCurrency}
+                    align="right"
+                />
             </div>
         </header>
     );

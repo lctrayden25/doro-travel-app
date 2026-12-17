@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { CurrencyProvider } from '@/provider/CurrencyProvider';
+import SiteFooter from '@/components/nav/SiteFooter';
 import SiteHeader from '@/components/nav/SiteHeader';
 import './globals.css';
 
@@ -20,9 +21,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
                     <div className="flex min-h-full flex-col">
                         <SiteHeader />
                         <div className="mx-auto w-full max-w-5xl flex-1 px-5 sm:px-6">{children}</div>
-                        <footer className="mx-auto w-full max-w-5xl px-5 py-6 text-[13px] leading-6 text-muted sm:px-6">
-                            票價與車程為參考值，已含等車和站內步行。訂票前請再對一次官方時間。
-                        </footer>
+                        <SiteFooter />
                     </div>
                 </CurrencyProvider>
             </body>

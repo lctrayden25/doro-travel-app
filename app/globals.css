@@ -61,6 +61,16 @@ body {
   }
 }
 
+.tab-fade {
+  animation: 320ms ease-out both page-fade-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-fade {
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(*),
   ::view-transition-new(*),

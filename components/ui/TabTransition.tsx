@@ -1,4 +1,6 @@
-import { ViewTransition } from 'react';
+'use client';
+
+import { useState } from 'react';
 
 export default function TabTransition({
     transitionKey,
@@ -7,17 +9,16 @@ export default function TabTransition({
     transitionKey: string;
     children: React.ReactNode;
 }) {
+    const [initialKey] = useState(transitionKey);
+    const [changed, setChanged] = useState(false);
+
+    if (!changed && transitionKey !== initialKey) {
+        setChanged(true);
+    }
+
     return (
-        <ViewTransition
-            key={transitionKey}
-            name="tab-panel"
-            enter="page-fade"
-            exit="page-fade"
-            share="page-fade"
-            update="none"
-            default="none"
-        >
+        <div key={transitionKey} className={changed ? 'tab-fade' : undefined}>
             {children}
-        </ViewTransition>
+        </div>
     );
 }

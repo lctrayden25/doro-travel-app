@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
@@ -8,7 +9,7 @@ import { calculateRoutes } from '@/lib/calculator-engine';
 import { getExchangeRates } from '@/lib/exchange-rate';
 import { getAllRoutePairs, getRoutePairByParams } from '@/lib/data-loader';
 import { formatFare } from '@/lib/format';
-import { placeImage } from '@/lib/place-image';
+import { CONTENT_IMAGE_SIZES, placeImage } from '@/lib/place-image';
 
 interface PageProps {
     params: Promise<{
@@ -101,13 +102,16 @@ async function RouteBody({ params }: PageProps) {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
             />
 
-            <section className="relative mt-6 overflow-hidden rounded-3xl">
-                <img
+            <section className="relative mt-6 h-56 overflow-hidden rounded-3xl sm:h-72">
+                <Image
                     src={placeImage(pair.origin.code)}
                     alt=""
-                    className="h-56 w-full object-cover sm:h-72"
+                    fill
+                    preload
+                    sizes={CONTENT_IMAGE_SIZES}
+                    className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/20 to-transparent" />
                 <header className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-7">
                     <p className="text-[13px] text-white/80">
                         {pair.origin.nameEn} → {pair.dest.nameEn}

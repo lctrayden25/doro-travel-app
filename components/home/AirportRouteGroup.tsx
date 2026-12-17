@@ -1,8 +1,9 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import type { RoutePreviewItem } from '@/components/home/route-preview';
 import type { NodeMeta } from '@/lib/data-loader';
 import { formatDuration, formatFare, type DisplayCurrency } from '@/lib/format';
-import { placeImage } from '@/lib/place-image';
+import { CONTENT_IMAGE_SIZES, placeImage } from '@/lib/place-image';
 
 interface Props {
     origin: NodeMeta;
@@ -15,12 +16,14 @@ export default function AirportRouteGroup({ origin, destinations, currency, rate
     return (
         <section className="mt-5 overflow-hidden rounded-2xl bg-card shadow-[0_8px_24px_rgba(0,0,0,0.06)]">
             <div className="relative h-40">
-                <img
+                <Image
                     src={placeImage(origin.code)}
                     alt=""
-                    className="h-full w-full object-cover"
+                    fill
+                    sizes={CONTENT_IMAGE_SIZES}
+                    className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-black/65 via-black/10 to-transparent" />
                 <div className="absolute bottom-0 px-4 pb-3 text-white">
                     <h3 className="text-[18px] font-semibold leading-tight">{origin.nameZh}</h3>
                     <p className="text-[12px] text-white/80">

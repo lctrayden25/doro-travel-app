@@ -12,6 +12,10 @@ const AIRPORT_IMAGES: Record<string, string> = {
 
 export const HERO_IMAGE = '/images/hero-airport.jpg';
 
+/** Width of images inside the max-w-5xl column (px-5, sm:px-6). */
+export const CONTENT_IMAGE_SIZES =
+    '(min-width: 64rem) 976px, (min-width: 40rem) calc(100vw - 3rem), calc(100vw - 2.5rem)';
+
 export function placeImage(code: string): string {
     return AIRPORT_IMAGES[code] ?? HERO_IMAGE;
 }

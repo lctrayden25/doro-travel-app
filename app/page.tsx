@@ -1,8 +1,9 @@
+import Image from 'next/image';
 import HomeRouteBrowser, { type RoutePreviewItem } from '@/components/home/HomeRouteBrowser';
 import { calculateRoutes } from '@/lib/calculator-engine';
 import { getAllRoutePairs } from '@/lib/data-loader';
 import { getExchangeRates } from '@/lib/exchange-rate';
-import { HERO_IMAGE } from '@/lib/place-image';
+import { CONTENT_IMAGE_SIZES, HERO_IMAGE } from '@/lib/place-image';
 
 const BASELINE = { adults: 1, children: 0, luggage: 1 };
 
@@ -35,9 +36,16 @@ export default async function HomePage() {
 
   return (
     <main className="pb-16 pt-6">
-      <section className="relative overflow-hidden rounded-3xl">
-        <img src={HERO_IMAGE} alt="" className="h-56 w-full object-cover sm:h-72" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/10" />
+      <section className="relative h-56 overflow-hidden rounded-3xl sm:h-72">
+        <Image
+          src={HERO_IMAGE}
+          alt=""
+          fill
+          preload
+          sizes={CONTENT_IMAGE_SIZES}
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/25 to-black/10" />
         <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-7">
           <p className="text-[13px] font-medium text-white/80">機場到市區</p>
           <h1 className="mt-1 max-w-xl text-balance text-[1.65rem] font-semibold leading-snug sm:text-[2rem]">
